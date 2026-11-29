@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityResurrectEvent;
+import org.bukkit.event.entity.EntityUnleashEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryAction;
@@ -24,6 +25,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.core.cool.Cool;
 import org.core.effect.crowdControl.Stun;
+import org.core.models.coresObj.carpHookModel;
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.core.main.Core;
 import org.core.main.coreConfig;
@@ -62,7 +64,7 @@ public class carpCore extends absCore {
 
         this.attack = new basicAttack(config, plugin);
         this.Rskill = new R(config, plugin, cool, attack);
-        this.Qskill = new Q(config, plugin, cool);
+        this.Qskill = new Q(config, plugin, cool, attack);
         this.Fskill = new F(config, plugin, cool);
 
         plugin.getLogger().info("Carpenter downloaded...");
@@ -101,6 +103,13 @@ public class carpCore extends absCore {
 
         cool.setCooldown(player, config.basic_Attack_Cool, "L");
         attack.attack(player);
+    }
+
+    @EventHandler
+    public void hookLeash(EntityUnleashEvent event) {
+        if (!event.getEntity().getScoreboardTags().contains(carpHookModel.TAG)) return;
+        event.setDropLeash(false);
+        if (event.getReason() == EntityUnleashEvent.UnleashReason.DISTANCE) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOW)

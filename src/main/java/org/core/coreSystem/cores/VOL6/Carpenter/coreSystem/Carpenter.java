@@ -40,25 +40,36 @@ public class Carpenter {
     public HashMap<UUID, HashSet<Entity>> r_damaged = new HashMap<>();
     public double r_Skill_amp = 0.12;
     public double r_Skill_damage = 3;
-    public long r_Skill_Cool = 12000;
+    public long r_Skill_Cool = 7000;
     public double r_Radius = 4.5;
     public double r_Angle = 140;
     public double r_Height = 1.4;
     public int r_Sweep_Ticks = 4;
     public int r_Slow_Ticks = 30;
     public int r_Slow_Level = 4;
+    public double r_Shield_Rate = 40;
+    public double r_Shield_Max = 12;
+    public int r_Shield_Ticks = 60;
 
     //Q
     public HashMap<UUID, Boolean> q_damaging = new HashMap<>();
-    public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
     public HashMap<UUID, Boolean> q_using = new HashMap<>();
-    public HashMap<UUID, Boolean> crash = new HashMap<>();
-    public HashMap<UUID, Double> normal_distribution = new HashMap<>();
     public double q_Skill_amp = 0.12;
-    public double q_Skill_damage = 7;
-    public double q_Skill_jump = 0.7;
-    public long q_Skill_Load = 5000;
-    public long q_Skill_Cool = 0;
+    public double q_Skill_damage = 3;
+    public long q_Skill_Cool = 8000;
+    public double q_Range = 20;
+    public double q_Speed = 2.5;
+    public double q_Hook_Size = 0.4;
+    public int q_Reel_Ticks = 18;
+    public double q_Pull_Speed = 1.4;
+    public double q_Hold_Distance = 2.0;
+    public double q_Dash_Speed = 1.6;
+    public double q_Arrive_Distance = 1.6;
+    public double q_Yank_Power = 1.8;
+    public int q_Slow_Ticks = 30;
+    public int q_Slow_Level = 1;
+    public long q_Grace = 500;
+    public long q_Yank_Guard = 600;
 
     //F
     public HashSet<UUID> f_zone = new HashSet<>();
@@ -83,8 +94,6 @@ public class Carpenter {
 
         q_damaging.remove(player.getUniqueId());
         q_using.remove(player.getUniqueId());
-        crash.remove(player.getUniqueId());
-        normal_distribution.remove(player.getUniqueId());
 
         f_zone.remove(player.getUniqueId());
 

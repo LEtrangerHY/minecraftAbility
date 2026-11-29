@@ -7,6 +7,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
@@ -77,6 +79,7 @@ public class R implements SkillBase {
         new BukkitRunnable() {
             int tick = 0;
             double angle = half;
+            double shield = 0;
 
             @Override
             public void run() {
@@ -87,7 +90,7 @@ public class R implements SkillBase {
 
                 tick++;
                 double next = half - 2 * half * tick / config.r_Sweep_Ticks;
-                sweep(world, pivot, forward, right, angle, next, radius);
+                sweep(world, pivot, forward, right, angle, next, radius, tick >= config.r_Sweep_Ticks);
 
                 for (Entity entity : world.getNearbyEntities(pivot, radius + 1.0, config.r_Height + 1.0, radius + 1.0)) {
                     if (damaged.contains(entity) || !attack.isTarget(player, entity)) continue;
@@ -95,7 +98,7 @@ public class R implements SkillBase {
                     if (!crossed(target, pivot, forward, right, radius, angle, next)) continue;
 
                     damaged.add(target);
-                    trip(player, target, damage, source);
+                    shield += trip(player, target, damage, source);
                 }
 
                 angle = next;
@@ -104,6 +107,7 @@ public class R implements SkillBase {
 
             private void finish() {
                 if (config.r_damaged.get(uuid) == damaged) config.r_damaged.remove(uuid);
+                if (shield > 0 && player.isOnline() && !player.isDead()) guard(player, shield);
                 cancel();
             }
         }.runTaskTimer(plugin, 0L, 1L);
@@ -125,7 +129,21 @@ public class R implements SkillBase {
         return at - allowance <= from && at + allowance >= to;
     }
 
-    private void trip(Player player, LivingEntity target, double damage, DamageSource source) {
+    private void guard(Player player, double shield) {
+        double amount = Math.min(config.r_Shield_Max, shield);
+        int amplifier = Math.max(0, (int) Math.ceil(amount / 4.0) - 1);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, config.r_Shield_Ticks, amplifier, false, false, true));
+        player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(), amount));
+
+        World world = player.getWorld();
+        world.spawnParticle(Particle.DUST, player.getLocation().add(0, 1.0, 0), 14, 0.35, 0.5, 0.35, 0, STEEL);
+        world.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_CHAIN, 0.9f, 1.2f);
+    }
+
+    private double trip(Player player, LivingEntity target, double damage, DamageSource source) {
+        AttributeInstance speed = target.getAttribute(Attribute.MOVEMENT_SPEED);
+        double stolen = speed != null ? speed.getValue() * Math.min(1.0, 0.15 * (config.r_Slow_Level + 1)) : 0;
+
         config.r_damaging.put(player.getUniqueId(), true);
         new ForceDamage(target, damage, source, true).applyEffect(player);
         config.r_damaging.remove(player.getUniqueId());
@@ -144,24 +162,23 @@ public class R implements SkillBase {
         world.spawnParticle(Particle.DUST, foot, 6, 0.2, 0.05, 0.2, 0, STEEL);
         world.playSound(foot, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.8f, 0.7f);
         world.playSound(foot, Sound.BLOCK_CHAIN_FALL, 0.8f, 1.3f);
+        return stolen * config.r_Shield_Rate;
     }
 
     private Location point(Location pivot, Vector forward, Vector right, double angle, double length) {
         return pivot.clone().add(forward.clone().multiply(Math.cos(angle) * length)).add(right.clone().multiply(Math.sin(angle) * length));
     }
 
-    private void sweep(World world, Location pivot, Vector forward, Vector right, double from, double to, double radius) {
-        int steps = Math.max(2, (int) Math.ceil(Math.abs(from - to) * radius / 0.12));
+    private void sweep(World world, Location pivot, Vector forward, Vector right, double from, double to, double radius, boolean last) {
+        int steps = Math.max(2, (int) Math.ceil(Math.abs(from - to) * radius / 0.15));
         for (int i = 0; i <= steps; i++) {
             double a = from + (to - from) * i / steps;
             world.spawnParticle(Particle.DUST, point(pivot, forward, right, a, radius), 1, 0, 0, 0, 0, STEEL);
-            if (i % 2 == 0) {
-                world.spawnParticle(Particle.DUST, point(pivot, forward, right, a, radius - 0.2), 1, 0, 0, 0, 0, SHADE);
-            }
-            if (i % 4 == 0) {
-                world.spawnParticle(Particle.SWEEP_ATTACK, point(pivot, forward, right, a, radius - 0.6).add(0, 0.1, 0), 1, 0, 0, 0, 0);
+            if (i % 3 == 0) {
+                world.spawnParticle(Particle.DUST, point(pivot, forward, right, a, radius - 0.18), 1, 0, 0, 0, 0, SHADE);
             }
         }
+        if (!last) return;
 
         Vector tangent = forward.clone().multiply(-Math.sin(to)).add(right.clone().multiply(Math.cos(to))).normalize();
         Vector inward = forward.clone().multiply(-Math.cos(to)).add(right.clone().multiply(-Math.sin(to))).normalize();

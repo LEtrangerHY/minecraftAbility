@@ -28,12 +28,11 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class basicAttack {
 
-    private static final Particle.DustOptions HEAD = new Particle.DustOptions(Color.fromRGB(196, 160, 72), 0.8f);
-    private static final Particle.DustOptions FACE = new Particle.DustOptions(Color.fromRGB(240, 222, 150), 0.7f);
-    private static final Particle.DustOptions HANDLE = new Particle.DustOptions(Color.fromRGB(122, 84, 46), 0.55f);
-    private static final Particle.DustOptions TRAIL = new Particle.DustOptions(Color.fromRGB(214, 186, 104), 0.45f);
-    private static final Particle.DustOptions DUSK = new Particle.DustOptions(Color.fromRGB(150, 118, 64), 0.4f);
-    private static final BlockData PLANK = Material.OAK_PLANKS.createBlockData();
+    private static final Particle.DustOptions EDGE = new Particle.DustOptions(Color.fromRGB(244, 247, 250), 0.7f);
+    private static final Particle.DustOptions STEEL = new Particle.DustOptions(Color.fromRGB(206, 211, 218), 0.6f);
+    private static final Particle.DustOptions SHADE = new Particle.DustOptions(Color.fromRGB(128, 134, 144), 0.5f);
+    private static final Particle.DustOptions GRIP = new Particle.DustOptions(Color.fromRGB(34, 34, 38), 0.7f);
+    private static final BlockData CHAIN = Material.IRON_CHAIN.createBlockData();
 
     private final Carpenter config;
     private final JavaPlugin plugin;
@@ -84,8 +83,8 @@ public class basicAttack {
 
         double half = Math.toRadians(config.basic_Angle / 2.0);
 
-        world.playSound(eye, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.45f, rising ? 0.75f : 0.6f);
-        world.playSound(eye, Sound.ITEM_ARMOR_EQUIP_IRON, 0.5f, 0.8f);
+        world.playSound(eye, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.45f, rising ? 1.15f : 1.0f);
+        world.playSound(eye, Sound.BLOCK_CHAIN_PLACE, 0.5f, 1.4f);
 
         swing(player, pivot, axis, side, normal, half, radius);
     }
@@ -120,17 +119,19 @@ public class basicAttack {
                 }
 
                 double stop = target != null ? Math.max(next, Math.min(angle, first)) : next;
-                band(world, pivot, axis, side, angle, stop, radius);
+                trail(world, pivot, axis, side, angle, stop, radius);
                 angle = stop;
 
                 if (target != null) {
+                    hook(world, pivot, axis, side, normal, stop, radius);
                     strike(player, target, axis);
                     cancel();
                     return;
                 }
 
                 if (tick >= config.basic_Swing_Ticks) {
-                    world.playSound(pivot, Sound.ENTITY_PLAYER_ATTACK_NODAMAGE, 0.5f, 0.7f);
+                    hook(world, pivot, axis, side, normal, stop, radius);
+                    world.playSound(pivot, Sound.ENTITY_PLAYER_ATTACK_NODAMAGE, 0.5f, 0.9f);
                     cancel();
                 }
             }
@@ -171,11 +172,12 @@ public class basicAttack {
 
         World world = target.getWorld();
         Location center = target.getLocation().add(0, target.getHeight() * config.basic_Anchor_Height, 0);
-        world.spawnParticle(Particle.BLOCK, center, 8, 0.15, 0.2, 0.15, 0.1, PLANK);
+        world.spawnParticle(Particle.BLOCK, center, 8, 0.15, 0.2, 0.15, 0.1, CHAIN);
+        world.spawnParticle(Particle.ELECTRIC_SPARK, center, 6, 0.15, 0.2, 0.15, 0.1);
         world.spawnParticle(Particle.CRIT, center, 6, 0.15, 0.2, 0.15, 0.3);
-        world.playSound(center, Sound.BLOCK_ANVIL_PLACE, 0.45f, 1.7f);
-        world.playSound(center, Sound.ENTITY_PLAYER_ATTACK_STRONG, 0.9f, 0.8f);
-        world.playSound(center, Sound.BLOCK_WOOD_HIT, 1.0f, 0.7f);
+        world.playSound(center, Sound.ITEM_TRIDENT_HIT, 0.8f, 1.2f);
+        world.playSound(center, Sound.ENTITY_PLAYER_ATTACK_STRONG, 0.9f, 1.0f);
+        world.playSound(center, Sound.BLOCK_CHAIN_HIT, 1.0f, 0.9f);
     }
 
     private LivingEntity aim(Player player) {
@@ -201,21 +203,45 @@ public class basicAttack {
         return pivot.clone().add(axis.clone().multiply(Math.cos(angle) * length)).add(side.clone().multiply(Math.sin(angle) * length));
     }
 
-    private void band(World world, Location pivot, Vector axis, Vector side, double from, double to, double radius) {
-        int steps = Math.max(2, (int) Math.ceil(Math.abs(from - to) * radius / 0.09));
+    private void trail(World world, Location pivot, Vector axis, Vector side, double from, double to, double radius) {
+        int steps = Math.max(2, (int) Math.ceil(Math.abs(from - to) * radius / 0.1));
         for (int i = 0; i <= steps; i++) {
             double a = from + (to - from) * i / steps;
-            world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius), 1, 0, 0, 0, 0, FACE);
-            world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.12), 1, 0, 0, 0, 0, HEAD);
+            world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius), 1, 0, 0, 0, 0, EDGE);
             if (i % 2 == 0) {
-                world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.26), 1, 0, 0, 0, 0, TRAIL);
+                world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.14), 1, 0, 0, 0, 0, STEEL);
             }
-            if (i % 3 == 0) {
-                world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.55), 1, 0.02, 0.02, 0.02, 0, DUSK);
+            if (i % 4 == 0) {
+                world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.4), 1, 0.02, 0.02, 0.02, 0, SHADE);
             }
-            if (i % 5 == 0) {
-                world.spawnParticle(Particle.DUST, point(pivot, axis, side, a, radius - 0.95), 1, 0.03, 0.03, 0.03, 0, HANDLE);
+        }
+    }
+
+    private void hook(World world, Location pivot, Vector axis, Vector side, Vector normal, double angle, double radius) {
+        Vector out = axis.clone().multiply(Math.cos(angle)).add(side.clone().multiply(Math.sin(angle))).normalize();
+        Vector lead = axis.clone().multiply(Math.sin(angle)).subtract(side.clone().multiply(Math.cos(angle))).normalize();
+        double curl = 0.3;
+        double shaft = radius - curl;
+
+        for (double length = 0.3; length <= shaft; length += 0.14) {
+            Location at = pivot.clone().add(out.clone().multiply(length));
+            if (length < 0.85) {
+                world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, GRIP);
+                continue;
             }
+            double twist = length * 9;
+            Vector ring = lead.clone().multiply(Math.cos(twist) * 0.05).add(normal.clone().multiply(Math.sin(twist) * 0.05));
+            world.spawnParticle(Particle.DUST, at.clone().add(ring), 1, 0, 0, 0, 0, STEEL);
+            world.spawnParticle(Particle.DUST, at.clone().subtract(ring), 1, 0, 0, 0, 0, SHADE);
+        }
+
+        Location top = pivot.clone().add(out.clone().multiply(shaft));
+        for (int i = 1; i <= 8; i++) {
+            double c = Math.PI * i / 8;
+            Location bend = top.clone()
+                    .add(out.clone().multiply(Math.sin(c) * curl))
+                    .add(lead.clone().multiply((1 - Math.cos(c)) * curl));
+            world.spawnParticle(Particle.DUST, bend, 1, 0, 0, 0, 0, i == 8 ? EDGE : STEEL);
         }
     }
 }
