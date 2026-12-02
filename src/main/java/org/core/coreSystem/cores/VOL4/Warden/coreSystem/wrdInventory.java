@@ -1,192 +1,103 @@
 package org.core.coreSystem.cores.VOL4.Warden.coreSystem;
 
-import org.bukkit.Location;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
-import org.bukkit.entity.HumanEntity;
-import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
+import org.core.coreSystem.absInventorySystem.InventoryWrapper;
+import org.core.coreSystem.absInventorySystem.absInventory;
+import org.core.main.Core;
+import org.core.main.coreConfig;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.ListIterator;
 
-public class wrdInventory implements Inventory {
-    @Override
-    public int getSize() {
-        return 0;
+public class wrdInventory extends absInventory {
+
+    private final Core plugin;
+
+    public wrdInventory(Core plugin, coreConfig config) {
+        super(config);
+
+        this.plugin = plugin;
     }
 
     @Override
-    public int getMaxStackSize() {
-        return 0;
+    protected Plugin getPlugin() {
+        return this.plugin;
     }
 
     @Override
-    public void setMaxStackSize(int size) {
-
+    protected boolean contains(Player player) {
+        return tag.Warden.contains(player);
     }
 
     @Override
-    public @Nullable ItemStack getItem(int index) {
-        return null;
+    protected Material getMainTotem(Player player) {
+        return Warden.WEAPON;
     }
 
     @Override
-    public void setItem(int index, @Nullable ItemStack item) {
-
+    protected Component getName(Player player, String skill) {
+        return switch (skill) {
+            case "main" -> Component.text("WARDEN");
+            case "R", "Q", "F" -> Component.text("???");
+            default -> Component.text("???");
+        };
     }
 
     @Override
-    public @NotNull HashMap<Integer, ItemStack> addItem(@NotNull ItemStack... items) throws IllegalArgumentException {
-        return null;
+    protected Material getTotem(Player player, String skill) {
+        return Material.BARRIER;
     }
 
     @Override
-    public @NotNull HashMap<Integer, ItemStack> removeItem(@NotNull ItemStack... items) throws IllegalArgumentException {
-        return null;
+    protected List<Component> getTotemLore(Player player, String skill) {
+        List<Component> lore = new ArrayList<>();
+
+        if (skill.equals("main")) {
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            lore.add(Component.text("타입 : 탱커").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("장착 : 메인핸드에 네더라이트 도끼 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            lore.add(Component.text("철면피 : 머리에 귀속된 가면. 쓰고 있는 동안 시야가 좁아지는 대신 받는 피해가 35% 감소하고 넉백 저항을 얻는다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("받은 피해가 쌓일수록 감소율은 25%까지 약해지고, 주는 피해는 최대 20% 증가한다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("최대 체력의 50%만큼 피해가 쌓이면 가면이 깨져 6초간 시야가 트이고 주는 피해가 1.5배가 된다. (받는 피해 감소 5%)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("4초 뒤 가면이 다시 씌워지고, 6초에 걸쳐 탱킹력이 회복된다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("신호 : 반경 6칸 안 다른 존재의 움직임과 소리를 감지해 신호가 차오르며, 신호가 높을수록 주는 피해(최대 25%)와 둔화가 강해진다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("공격이 적중하면 2초간 구속 III을 건다. (걸려 있는 동안은 갱신되지 않음)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("경험치 바 : 분노 게이지 / 레벨 숫자 : 신호 수치").color(NamedTextColor.GRAY));
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            return lore;
+        }
+
+        lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+        lore.add(Component.text("아직 정해지지 않은 스킬입니다.").color(NamedTextColor.GRAY));
+        lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+        return lore;
     }
 
     @Override
-    public @NotNull HashMap<Integer, ItemStack> removeItemAnySlot(@NotNull ItemStack... items) throws IllegalArgumentException {
-        return null;
+    protected Long getSkillLevel(Player player, String skill) {
+        if (skill.equals("main")) return 0L;
+        return player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, skill), PersistentDataType.LONG, 0L);
     }
 
     @Override
-    public @Nullable ItemStack @NotNull [] getContents() {
-        return new ItemStack[0];
+    protected void reinforceSkill(Player player, String skill, Long skillLevel, Inventory customInv) {
+        player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_PLACE, 1.5f, 1);
+        player.sendMessage(Component.text("아직 정해지지 않은 스킬입니다.").color(NamedTextColor.RED));
     }
 
     @Override
-    public void setContents(@Nullable ItemStack @NotNull [] items) throws IllegalArgumentException {
+    protected InventoryWrapper getInventoryWrapper() {
+        return new InventoryWrapper() {
 
-    }
-
-    @Override
-    public @Nullable ItemStack @NotNull [] getStorageContents() {
-        return new ItemStack[0];
-    }
-
-    @Override
-    public void setStorageContents(@Nullable ItemStack @NotNull [] items) throws IllegalArgumentException {
-
-    }
-
-    @Override
-    public boolean contains(@NotNull Material material) throws IllegalArgumentException {
-        return false;
-    }
-
-    @Override
-    public boolean contains(@Nullable ItemStack item) {
-        return false;
-    }
-
-    @Override
-    public boolean contains(@NotNull Material material, int amount) throws IllegalArgumentException {
-        return false;
-    }
-
-    @Override
-    public boolean contains(@Nullable ItemStack item, int amount) {
-        return false;
-    }
-
-    @Override
-    public boolean containsAtLeast(@Nullable ItemStack item, int amount) {
-        return false;
-    }
-
-    @Override
-    public @NotNull HashMap<Integer, ? extends ItemStack> all(@NotNull Material material) throws IllegalArgumentException {
-        return null;
-    }
-
-    @Override
-    public @NotNull HashMap<Integer, ? extends ItemStack> all(@Nullable ItemStack item) {
-        return null;
-    }
-
-    @Override
-    public int first(@NotNull Material material) throws IllegalArgumentException {
-        return 0;
-    }
-
-    @Override
-    public int first(@NotNull ItemStack item) {
-        return 0;
-    }
-
-    @Override
-    public int firstEmpty() {
-        return 0;
-    }
-
-    @Override
-    public boolean isEmpty() {
-        return false;
-    }
-
-    @Override
-    public void remove(@NotNull Material material) throws IllegalArgumentException {
-
-    }
-
-    @Override
-    public void remove(@NotNull ItemStack item) {
-
-    }
-
-    @Override
-    public void clear(int index) {
-
-    }
-
-    @Override
-    public void clear() {
-
-    }
-
-    @Override
-    public int close() {
-        return 0;
-    }
-
-    @Override
-    public @NotNull List<HumanEntity> getViewers() {
-        return List.of();
-    }
-
-    @Override
-    public @NotNull InventoryType getType() {
-        return null;
-    }
-
-    @Override
-    public @Nullable InventoryHolder getHolder() {
-        return null;
-    }
-
-    @Override
-    public @Nullable InventoryHolder getHolder(boolean useSnapshot) {
-        return null;
-    }
-
-    @Override
-    public @NotNull ListIterator<ItemStack> iterator() {
-        return null;
-    }
-
-    @Override
-    public @NotNull ListIterator<ItemStack> iterator(int index) {
-        return null;
-    }
-
-    @Override
-    public @Nullable Location getLocation() {
-        return null;
+        };
     }
 }

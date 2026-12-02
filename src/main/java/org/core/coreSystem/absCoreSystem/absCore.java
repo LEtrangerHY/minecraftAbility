@@ -18,7 +18,11 @@ import org.core.effect.crowdControl.Stun;
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.core.main.coreConfig;
 
+import java.util.function.Consumer;
+
 public abstract class absCore implements Listener {
+
+    public static Consumer<Player> skillCastListener = player -> {};
 
     protected final coreConfig tag;
     protected final Cool cool;
@@ -128,6 +132,7 @@ public abstract class absCore implements Listener {
 
         cool.setCooldown(player, this.getConfigWrapper().getRcooldown(player), "R");
         getRSkill().Trigger(player);
+        skillCastListener.accept(player);
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -144,6 +149,7 @@ public abstract class absCore implements Listener {
 
         cool.setCooldown(player, getConfigWrapper().getQcooldown(player), "Q");
         getQSkill().Trigger(player);
+        skillCastListener.accept(player);
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -157,5 +163,6 @@ public abstract class absCore implements Listener {
 
         cool.setCooldown(player, getConfigWrapper().getFcooldown(player), "F");
         getFSkill().Trigger(player);
+        skillCastListener.accept(player);
     }
 }

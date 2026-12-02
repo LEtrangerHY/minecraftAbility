@@ -1,0 +1,158 @@
+package org.core.coreSystem.cores.VOL4.Warden.Passive;
+
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.core.coreSystem.cores.VOL4.Warden.coreSystem.Warden;
+import org.core.models.absModelSystem.modelManager;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+public class signalSense {
+
+    private final Warden config;
+
+    public signalSense(Warden config) {
+        this.config = config;
+    }
+
+    public double value(Player warden) {
+        return config.signal.getOrDefault(warden.getUniqueId(), 0.0);
+    }
+
+    public double power(Player warden) {
+        return 1.0 + config.signal_Damage_Max * value(warden) / config.signal_Max;
+    }
+
+    private void gain(Player warden, Location source, double base) {
+        if (source.getWorld() != warden.getWorld()) return;
+        double distance = source.distance(warden.getLocation());
+        if (distance > config.signal_Radius) return;
+
+        double factor = Math.max(config.signal_Min_Factor, 1.0 - distance / config.signal_Radius);
+        config.signal.put(warden.getUniqueId(), Math.min(config.signal_Max, value(warden) + base * factor));
+    }
+
+    private boolean sensed(Player warden, Entity entity) {
+        if (!(entity instanceof LivingEntity) || entity == warden || entity.isDead()) return false;
+        if (entity instanceof ArmorStand || modelManager.isTracked(entity)) return false;
+        return !(entity instanceof Player player && player.getGameMode() == GameMode.SPECTATOR);
+    }
+
+    private List<Player> wardens() {
+        List<Player> list = new ArrayList<>();
+        for (UUID uuid : config.managed) {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player != null && !player.isDead()) list.add(player);
+        }
+        return list;
+    }
+
+    public void tick(Player warden, int now) {
+        UUID uuid = warden.getUniqueId();
+        double decayed = value(warden) * config.signal_Decay;
+        if (decayed < 0.01) config.signal.remove(uuid);
+        else config.signal.put(uuid, decayed);
+
+        boolean air = now % 2 == 0;
+        boolean move = now % config.signal_Move_Interval == 0;
+        if (!air && !move) return;
+
+        double r = config.signal_Radius;
+        List<Entity> nearby = new ArrayList<>();
+        for (Entity entity : warden.getWorld().getNearbyEntities(warden.getLocation(), r, r, r)) {
+            if (sensed(warden, entity) && entity.getLocation().distance(warden.getLocation()) <= r) nearby.add(entity);
+        }
+
+        if (air) {
+            Map<UUID, Integer> before = config.trace_Air.getOrDefault(uuid, Map.of());
+            Map<UUID, Integer> after = new HashMap<>();
+            for (Entity entity : nearby) {
+                int airborne = before.getOrDefault(entity.getUniqueId(), 0);
+                if (entity.isOnGround()) {
+                    boolean sneaking = entity instanceof Player player && player.isSneaking();
+                    if (airborne >= config.signal_Air_Ticks && !sneaking) gain(warden, entity.getLocation(), config.gain_Land);
+                    after.put(entity.getUniqueId(), 0);
+                } else {
+                    after.put(entity.getUniqueId(), airborne + 2);
+                }
+            }
+            config.trace_Air.put(uuid, after);
+        }
+
+        if (move) {
+            Map<UUID, Location> before = config.trace_Spot.getOrDefault(uuid, Map.of());
+            Map<UUID, Location> after = new HashMap<>();
+            for (Entity entity : nearby) {
+                Location spot = entity.getLocation();
+                Location last = before.get(entity.getUniqueId());
+                after.put(entity.getUniqueId(), spot);
+                if (last == null || last.getWorld() != spot.getWorld()) continue;
+
+                double dx = spot.getX() - last.getX();
+                double dz = spot.getZ() - last.getZ();
+                double moved = Math.sqrt(dx * dx + dz * dz);
+
+                if (entity instanceof Player player) {
+                    if (player.isSneaking()) continue;
+                    if (player.isSprinting() && moved > config.walk_Distance) gain(warden, spot, config.gain_Run);
+                    else if (moved > config.walk_Distance) gain(warden, spot, config.gain_Walk);
+                } else if (moved > config.run_Distance) {
+                    gain(warden, spot, config.gain_Run);
+                } else if (moved > config.walk_Distance) {
+                    gain(warden, spot, config.gain_Walk);
+                }
+            }
+            config.trace_Spot.put(uuid, after);
+        }
+    }
+
+    public void skill(Player caster) {
+        for (Player warden : wardens()) {
+            if (warden != caster) gain(warden, caster.getLocation(), config.gain_Skill);
+        }
+    }
+
+    public void projectile(Entity projectile, Object shooter) {
+        for (Player warden : wardens()) {
+            if (shooter != warden) gain(warden, projectile.getLocation(), config.gain_Projectile);
+        }
+    }
+
+    public void hit(Entity victim, Entity causer) {
+        if (causer == null) return;
+        for (Player warden : wardens()) {
+            if (causer == warden) continue;
+            if (victim == warden) gain(warden, causer.getLocation(), config.gain_Self_Hit);
+            else gain(warden, victim.getLocation(), config.gain_Other_Hit);
+        }
+    }
+
+    public void slow(Player warden, LivingEntity target, int now) {
+        UUID id = target.getUniqueId();
+        if (config.slowed_Until.getOrDefault(id, Integer.MIN_VALUE) > now) return;
+
+        double signal = value(warden);
+        int step = 0;
+        for (int i = 0; i < config.slow_Steps.size(); i++) {
+            if (signal >= config.slow_Steps.get(i)) step = i;
+        }
+        int ticks = config.slow_Ticks.get(step);
+        target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, ticks, config.slow_Levels.get(step), false, true, true));
+        config.slowed_Until.put(id, now + ticks);
+    }
+
+    public void sweep(int now) {
+        config.slowed_Until.values().removeIf(until -> until <= now);
+    }
+}

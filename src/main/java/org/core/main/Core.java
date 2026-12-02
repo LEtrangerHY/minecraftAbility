@@ -11,6 +11,9 @@ import org.core.cool.Cool;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.Apocalypse;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.apoCore;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.apoInventory;
+import org.core.coreSystem.cores.VOL4.Warden.coreSystem.Warden;
+import org.core.coreSystem.cores.VOL4.Warden.coreSystem.wrdCore;
+import org.core.coreSystem.cores.VOL4.Warden.coreSystem.wrdInventory;
 import org.core.coreSystem.cores.VOL6.Adam.coreSystem.Adam;
 import org.core.coreSystem.cores.VOL6.Adam.coreSystem.adamCore;
 import org.core.coreSystem.cores.VOL6.Adam.coreSystem.adamInventory;
@@ -152,6 +155,7 @@ public final class Core extends JavaPlugin implements Listener {
     private strCore stroke;
     private sctCore scout;
     private apoCore apocalypse;
+    private wrdCore warden;
     private adamCore adam;
 
     private playerInventory playerInv;
@@ -183,6 +187,7 @@ public final class Core extends JavaPlugin implements Listener {
     private strInventory strInv;
     private sctInventory sctInv;
     private apoInventory apoInv;
+    private wrdInventory wrdInv;
     private adamInventory adamInv;
 
     private EntityLevelingManager Elevel;
@@ -233,6 +238,7 @@ public final class Core extends JavaPlugin implements Listener {
         Stroke strConfig = new Stroke();
         Scout sctConfig = new Scout();
         Apocalypse apoConfig = new Apocalypse();
+        Warden wrdConfig = new Warden();
         Adam adamConfig = new Adam();
 
         this.cool = new Cool(this);
@@ -442,6 +448,13 @@ public final class Core extends JavaPlugin implements Listener {
 
         this.apoInv = new apoInventory(this, this.config);
         Bukkit.getPluginManager().registerEvents(this.apoInv, this);
+
+        this.warden = new wrdCore(this, this.config, wrdConfig, cool);
+        Bukkit.getPluginManager().registerEvents(this.warden, this);
+        this.config.registerCore("warden", this.warden);
+
+        this.wrdInv = new wrdInventory(this, this.config);
+        Bukkit.getPluginManager().registerEvents(this.wrdInv, this);
 
         this.adam = new adamCore(this, this.config, adamConfig, cool);
         Bukkit.getPluginManager().registerEvents(this.adam, this);

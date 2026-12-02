@@ -40,6 +40,7 @@ import org.core.coreSystem.cores.VOL3.Stroke.coreSystem.Stroke;
 import org.core.coreSystem.cores.VOL4.Blaze.coreSystem.Blaze;
 import org.core.coreSystem.cores.VOL4.Blue.coreSystem.Blue;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.Apocalypse;
+import org.core.coreSystem.cores.VOL4.Warden.coreSystem.Warden;
 import org.core.coreSystem.cores.VOL5.Scout.coreSystem.Scout;
 import org.core.coreSystem.cores.VOL6.Adam.coreSystem.Adam;
 import org.core.coreSystem.cores.VOL6.Carpenter.coreSystem.Carpenter;
@@ -101,7 +102,8 @@ public class LevelingManager implements Listener {
             Map.entry("CHESHIRE", Cheshire.REQUIRE_EXP),
             Map.entry("STROKE", Stroke.REQUIRE_EXP),
             Map.entry("SCOUT", Scout.REQUIRE_EXP),
-            Map.entry("APOCALYPSE", Apocalypse.REQUIRE_EXP)
+            Map.entry("APOCALYPSE", Apocalypse.REQUIRE_EXP),
+            Map.entry("WARDEN", Warden.REQUIRE_EXP)
     );
 
     private static final Map<String, List<Long>> HEALTH_BONUS = Map.ofEntries(
@@ -134,7 +136,8 @@ public class LevelingManager implements Listener {
             Map.entry("CHESHIRE", Cheshire.HEALTH_BONUS),
             Map.entry("STROKE", Stroke.HEALTH_BONUS),
             Map.entry("SCOUT", Scout.HEALTH_BONUS),
-            Map.entry("APOCALYPSE", Apocalypse.HEALTH_BONUS)
+            Map.entry("APOCALYPSE", Apocalypse.HEALTH_BONUS),
+            Map.entry("WARDEN", Warden.HEALTH_BONUS)
     );
 
     private final JavaPlugin plugin;
