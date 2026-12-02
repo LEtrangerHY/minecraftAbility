@@ -2,6 +2,7 @@ package org.core.coreSystem.cores.VOL4.Warden.coreSystem;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -86,6 +87,8 @@ public class wrdCore extends absCore {
             Player player = Bukkit.getPlayer(uuid);
             if (player == null) {
                 config.managed.remove(uuid);
+                BossBar bar = config.rage_Bar.remove(uuid);
+                if (bar != null) bar.removeAll();
                 continue;
             }
             if (!contains(player)) {
@@ -98,7 +101,9 @@ public class wrdCore extends absCore {
 
             mask.tick(player, now);
             signal.tick(player, now);
-            player.sendExperienceChange(mask.gauge(player, now), (int) Math.round(signal.value(player)));
+            mask.bar(player, now);
+            mask.haste(player, mask.speed(player) + signal.speed(player));
+            player.sendExperienceChange((float) Math.min(1.0, signal.value(player) / config.signal_Max), player.getLevel());
         }
     }
 
@@ -114,9 +119,9 @@ public class wrdCore extends absCore {
         if (!(event.getEntity() instanceof Player player) || !contains(player)) return;
 
         int now = Bukkit.getCurrentTick();
-        double raw = event.getDamage();
-        event.setDamage(raw * (1.0 - mask.guard(player, now)));
-        mask.hurt(player, raw, now);
+        double taken = event.getDamage() * Math.max(0.0, 1.0 + mask.taken(player, now));
+        event.setDamage(taken);
+        mask.hurt(player, taken, now);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -124,7 +129,7 @@ public class wrdCore extends absCore {
         if (!(event.getDamageSource().getCausingEntity() instanceof Player player) || !contains(player)) return;
         if (event.getEntity() == player || !(event.getEntity() instanceof LivingEntity)) return;
 
-        event.setDamage(event.getDamage() * mask.power(player) * signal.power(player));
+        event.setDamage(event.getDamage() * (1.0 + mask.power(player) + signal.power(player)));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

@@ -2,6 +2,7 @@ package org.core.coreSystem.cores.VOL4.Warden.coreSystem;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -25,27 +26,31 @@ public class Warden {
     public static final Material MASK = Material.WITHER_SKELETON_SKULL;
 
     //mask
-    public double mask_Guard_Max = 0.35;
-    public double mask_Guard_Min = 0.25;
-    public double broken_Guard = 0.05;
+    public double mask_Guard = 0.9;
+    public double broken_Taken = 0.4;
     public double mask_Knockback = 0.5;
 
-    public double rage_Threshold = 0.5;
+    public double rage_Threshold = 0.44;
     public double rage_Damage_Max = 0.2;
+    public double rage_Crack = 0.8;
     public int rage_Decay_Delay = 160;
     public double rage_Decay_Rate = 0.05;
 
     public int berserk_Ticks = 120;
-    public double berserk_Multiplier = 1.5;
+    public double berserk_Power = 0.5;
+    public double berserk_Speed = 0.3;
     public int bare_Ticks = 80;
-    public int recover_Ticks = 120;
+    public double bare_Heal = 1.0;
 
     //signal
     public double signal_Max = 100;
     public double signal_Radius = 6;
     public double signal_Min_Factor = 0.2;
-    public double signal_Decay = 0.97;
-    public double signal_Damage_Max = 0.25;
+    public int signal_Quiet = 30;
+    public double signal_Fade = 8;
+    public double signal_Curve = 0.6;
+    public double signal_Damage_Max = 0.3;
+    public double signal_Speed_Max = 0.25;
     public int signal_Move_Interval = 10;
     public int signal_Air_Ticks = 4;
     public double walk_Distance = 0.4;
@@ -68,11 +73,12 @@ public class Warden {
     public HashMap<UUID, Integer> rage_Hurt = new HashMap<>();
     public HashMap<UUID, Integer> phase = new HashMap<>();
     public HashMap<UUID, Integer> phase_Start = new HashMap<>();
-    public HashMap<UUID, Integer> recover_Start = new HashMap<>();
     public HashMap<UUID, Double> signal = new HashMap<>();
+    public HashMap<UUID, Integer> signal_Last = new HashMap<>();
     public HashMap<UUID, Map<UUID, Location>> trace_Spot = new HashMap<>();
     public HashMap<UUID, Map<UUID, Integer>> trace_Air = new HashMap<>();
     public HashMap<UUID, Integer> slowed_Until = new HashMap<>();
+    public HashMap<UUID, BossBar> rage_Bar = new HashMap<>();
 
     public void variableReset(Player player) {
         UUID uuid = player.getUniqueId();
@@ -85,8 +91,8 @@ public class Warden {
         rage_Hurt.remove(uuid);
         phase.remove(uuid);
         phase_Start.remove(uuid);
-        recover_Start.remove(uuid);
         signal.remove(uuid);
+        signal_Last.remove(uuid);
         trace_Spot.remove(uuid);
         trace_Air.remove(uuid);
     }

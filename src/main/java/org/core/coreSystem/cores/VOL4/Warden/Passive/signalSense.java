@@ -30,8 +30,16 @@ public class signalSense {
         return config.signal.getOrDefault(warden.getUniqueId(), 0.0);
     }
 
+    private double curve(Player warden) {
+        return Math.pow(Math.min(1.0, value(warden) / config.signal_Max), config.signal_Curve);
+    }
+
     public double power(Player warden) {
-        return 1.0 + config.signal_Damage_Max * value(warden) / config.signal_Max;
+        return config.signal_Damage_Max * curve(warden);
+    }
+
+    public double speed(Player warden) {
+        return config.signal_Speed_Max * curve(warden);
     }
 
     private void gain(Player warden, Location source, double base) {
@@ -41,6 +49,7 @@ public class signalSense {
 
         double factor = Math.max(config.signal_Min_Factor, 1.0 - distance / config.signal_Radius);
         config.signal.put(warden.getUniqueId(), Math.min(config.signal_Max, value(warden) + base * factor));
+        config.signal_Last.put(warden.getUniqueId(), Bukkit.getCurrentTick());
     }
 
     private boolean sensed(Player warden, Entity entity) {
@@ -60,9 +69,11 @@ public class signalSense {
 
     public void tick(Player warden, int now) {
         UUID uuid = warden.getUniqueId();
-        double decayed = value(warden) * config.signal_Decay;
-        if (decayed < 0.01) config.signal.remove(uuid);
-        else config.signal.put(uuid, decayed);
+        if (now - config.signal_Last.getOrDefault(uuid, Integer.MIN_VALUE / 2) >= config.signal_Quiet) {
+            double faded = value(warden) - config.signal_Fade / 20.0;
+            if (faded <= 0) config.signal.remove(uuid);
+            else config.signal.put(uuid, faded);
+        }
 
         boolean air = now % 2 == 0;
         boolean move = now % config.signal_Move_Interval == 0;
