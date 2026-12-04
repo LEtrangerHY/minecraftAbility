@@ -73,7 +73,7 @@ public class wrdInventory extends absInventory {
             lore.add(Component.text("새 신호가 1.5초간 없으면 신호가 서서히 줄어든다.").color(NamedTextColor.GREEN));
             lore.add(Component.text("공격이 적중하면 구속을 건다. 신호가 강할수록 구속이 강하고 길어진다. (걸려 있는 동안은 갱신되지 않음)").color(NamedTextColor.GREEN));
             lore.add(Component.text("증가·감소 효과는 모두 합연산으로 적용된다.").color(NamedTextColor.GRAY));
-            lore.add(Component.text("보스바 : Iron Mask (분노) / 경험치 바 : 신호").color(NamedTextColor.GRAY));
+            lore.add(Component.text("보스바 : Iron Mask / 경험치 바 : 신호").color(NamedTextColor.GRAY));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             return lore;
         }
