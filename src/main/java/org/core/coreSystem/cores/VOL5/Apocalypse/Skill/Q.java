@@ -15,7 +15,7 @@ import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.Apocalypse;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.buff.Invulnerable;
 import org.core.effect.effectPlugin.swingEchoGuard;
 
 import java.util.ArrayList;

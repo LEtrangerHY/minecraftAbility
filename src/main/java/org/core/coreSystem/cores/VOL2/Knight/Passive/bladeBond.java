@@ -27,7 +27,7 @@ import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.core.coreSystem.cores.VOL2.Knight.coreSystem.Knight;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.models.coresObj.knightSwordModel;
 
 import java.util.ArrayList;

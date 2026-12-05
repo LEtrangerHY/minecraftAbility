@@ -19,8 +19,8 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.Apocalypse;
 import org.core.cool.Cool;
-import org.core.effect.crowdControl.ForceDamage;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.damageSystem.ForceDamage;
+import org.core.effect.buff.Invulnerable;
 import org.core.effect.crowdControl.Stun;
 
 import java.util.ArrayList;

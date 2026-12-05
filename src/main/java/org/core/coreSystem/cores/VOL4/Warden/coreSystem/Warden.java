@@ -62,9 +62,11 @@ public class Warden {
     public int r_Dash_Ticks = 4;
     public double r_Push_Tolerance = 0.5;
     public HashMap<UUID, Integer> r_Guard_Start = new HashMap<>();
+    public HashMap<UUID, Double> r_Guard_Saved = new HashMap<>();
 
     //mask
-    public double mask_Guard = 0.66;
+    public double mask_Guard_Max = 0.9;
+    public double mask_Guard_Min = 0.66;
     public double broken_Taken = 0.4;
     public double mask_Knockback = 0.5;
 
@@ -138,6 +140,7 @@ public class Warden {
         signal.remove(uuid);
         signal_Last.remove(uuid);
         r_Guard_Start.remove(uuid);
+        r_Guard_Saved.remove(uuid);
         basic_Descend.remove(uuid);
         basic_Tilt_Last.remove(uuid);
         signal_Vibe.remove(uuid);

@@ -23,7 +23,7 @@ import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL6.Adam.Passive.stackCharge;
 import org.core.coreSystem.cores.VOL6.Adam.coreSystem.Adam;
 import org.core.effect.crowdControl.Grounding;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.buff.Invulnerable;
 import org.core.effect.crowdControl.Stun;
 import org.core.effect.effectPlugin.swingEchoGuard;
 

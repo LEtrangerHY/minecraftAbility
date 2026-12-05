@@ -16,7 +16,7 @@ import org.core.coreSystem.cores.VOL2.Undead.Passive.handSwap;
 import org.core.coreSystem.cores.VOL2.Undead.Passive.deepWound;
 import org.core.coreSystem.cores.VOL2.Undead.Passive.stickyBomb;
 import org.core.coreSystem.cores.VOL2.Undead.coreSystem.Undead;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.buff.Invulnerable;
 
 import java.util.function.Consumer;
 

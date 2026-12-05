@@ -19,7 +19,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.cores.VOL2.Rose.coreSystem.Rose;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.main.coreConfig;
 
 import java.util.*;

@@ -38,7 +38,7 @@ public class Stiff implements Effects, Listener {
     @Override
     public void applyEffect(Entity entity) {
         if (!(entity instanceof LivingEntity)) return;
-        if (!force && target.isInvulnerable()) return;
+        if (!force && (target.isInvulnerable() || IgnoreCC.isIgnoring(target))) return;
 
         UUID targetId = target.getUniqueId();
         long currentTime = System.currentTimeMillis();

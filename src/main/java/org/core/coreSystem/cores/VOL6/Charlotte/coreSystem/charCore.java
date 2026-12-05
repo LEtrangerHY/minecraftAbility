@@ -26,7 +26,7 @@ import org.core.coreSystem.absCoreSystem.absCore;
 import org.core.coreSystem.cores.VOL6.Charlotte.Skill.F;
 import org.core.coreSystem.cores.VOL6.Charlotte.Skill.Q;
 import org.core.coreSystem.cores.VOL6.Charlotte.Skill.R;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.main.Core;
 import org.core.main.coreConfig;
 

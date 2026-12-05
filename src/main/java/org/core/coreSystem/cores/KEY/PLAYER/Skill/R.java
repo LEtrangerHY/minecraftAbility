@@ -2,7 +2,6 @@ package org.core.coreSystem.cores.KEY.PLAYER.Skill;
 
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.bukkit.*;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
@@ -15,8 +14,8 @@ import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.KEY.PLAYER.coreSystem.PLAYER;
-import org.core.effect.crowdControl.ForceDamage;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.damageSystem.ForceDamage;
+import org.core.effect.buff.Invulnerable;
 
 import java.util.HashSet;
 import java.util.List;

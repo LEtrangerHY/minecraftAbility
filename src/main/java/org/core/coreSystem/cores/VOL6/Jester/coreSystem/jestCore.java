@@ -28,7 +28,7 @@ import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.main.Core;
 import org.core.main.coreConfig;
 import org.core.coreSystem.cores.VOL6.Jester.Skill.R;

@@ -14,7 +14,7 @@ import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL2.Rose.Passive.bloodPetal;
 import org.core.coreSystem.cores.VOL2.Rose.coreSystem.Rose;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 
 import java.util.concurrent.ThreadLocalRandom; // 랜덤 생성을 위한 임포트
 

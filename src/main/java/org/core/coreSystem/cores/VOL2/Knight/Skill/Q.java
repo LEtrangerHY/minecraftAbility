@@ -27,7 +27,7 @@ import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL2.Knight.Passive.bladeBond;
 import org.core.coreSystem.cores.VOL2.Knight.coreSystem.Knight;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.effect.crowdControl.Stun;
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.core.models.coresObj.knightSwordModel;

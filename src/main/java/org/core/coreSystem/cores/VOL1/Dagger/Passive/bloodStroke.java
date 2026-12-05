@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.core.cool.Cool;
 import org.core.effect.crowdControl.EffectManager;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.main.coreConfig;
 import org.core.coreSystem.cores.VOL1.Dagger.coreSystem.Dagger;
 

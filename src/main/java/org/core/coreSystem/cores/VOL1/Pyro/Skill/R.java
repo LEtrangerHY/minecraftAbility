@@ -21,8 +21,8 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
-import org.core.effect.crowdControl.ForceDamage;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.damageSystem.ForceDamage;
+import org.core.effect.buff.Invulnerable;
 import org.core.effect.crowdControl.Stun;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL1.Pyro.coreSystem.Pyro;
@@ -30,7 +30,6 @@ import org.core.coreSystem.cores.VOL1.Pyro.coreSystem.Pyro;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.UUID;
 
 public class R implements SkillBase {
 

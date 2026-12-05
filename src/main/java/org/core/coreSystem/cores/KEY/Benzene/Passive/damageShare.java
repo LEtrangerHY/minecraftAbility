@@ -10,7 +10,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.core.cool.Cool;
 import org.core.effect.crowdControl.EffectManager;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.coreSystem.cores.KEY.Benzene.coreSystem.Benzene;
 
 import java.util.*;

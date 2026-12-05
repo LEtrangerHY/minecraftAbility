@@ -116,21 +116,28 @@ public class ironMask {
         };
     }
 
+    public double crackGuard(Player player) {
+        return config.mask_Guard_Max - (config.mask_Guard_Max - config.mask_Guard_Min) * fill(player);
+    }
+
     public double guard(Player player, int now) {
         UUID uuid = player.getUniqueId();
         Integer start = config.r_Guard_Start.get(uuid);
-        if (start == null) return config.mask_Guard;
+        if (start == null) return crackGuard(player);
 
         int elapsed = now - start;
         if (elapsed >= config.r_Guard_Ticks) {
             config.r_Guard_Start.remove(uuid);
-            return config.mask_Guard;
+            config.r_Guard_Saved.remove(uuid);
+            return crackGuard(player);
         }
+
+        double saved = config.r_Guard_Saved.getOrDefault(uuid, config.mask_Guard_Max);
         if (elapsed < config.r_Guard_Hold) return config.r_Guard;
 
         double t = (elapsed - config.r_Guard_Hold) / (double) (config.r_Guard_Ticks - config.r_Guard_Hold);
         double eased = t * t * (3 - 2 * t);
-        return config.r_Guard + (config.mask_Guard - config.r_Guard) * eased;
+        return config.r_Guard + (saved - config.r_Guard) * eased;
     }
 
     public double power(Player player) {

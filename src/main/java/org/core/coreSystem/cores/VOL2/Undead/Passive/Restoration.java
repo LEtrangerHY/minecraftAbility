@@ -19,7 +19,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 import org.core.coreSystem.cores.VOL2.Undead.coreSystem.Undead;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.buff.Invulnerable;
 import org.core.effect.crowdControl.Stun;
 
 import java.util.HashMap;

@@ -15,7 +15,7 @@ import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL5.Scout.coreSystem.Scout;
-import org.core.effect.crowdControl.Invulnerable;
+import org.core.effect.buff.Invulnerable;
 
 import java.util.HashSet;
 import java.util.Set;

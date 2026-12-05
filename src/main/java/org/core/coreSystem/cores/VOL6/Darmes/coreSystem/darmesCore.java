@@ -30,7 +30,7 @@ import org.core.coreSystem.cores.VOL6.Darmes.Skill.R;
 import org.core.main.Core;
 import org.core.main.coreConfig;
 
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.effect.crowdControl.Grounding;
 
 import java.util.UUID;

@@ -1,4 +1,4 @@
-package org.core.effect.crowdControl;
+package org.core.effect.damageSystem;
 
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -17,6 +17,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.tag.DamageTypeTags;
 import org.bukkit.util.Vector;
+import org.core.effect.crowdControl.Effects;
 
 import java.util.HashMap;
 import java.util.Map;

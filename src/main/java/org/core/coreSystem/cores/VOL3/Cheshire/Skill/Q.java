@@ -21,7 +21,7 @@ import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL3.Cheshire.coreSystem.Cheshire;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.level.LevelingManager;
 
 import java.util.ArrayList;

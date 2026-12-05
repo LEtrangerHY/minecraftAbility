@@ -51,7 +51,7 @@ import org.core.coreSystem.cores.VOL6.Lavender.coreSystem.Lavender;
 import org.core.coreSystem.cores.VOL6.Luster.coreSystem.Luster;
 import org.core.coreSystem.cores.VOL6.Residue.coreSystem.Residue;
 import org.core.coreSystem.cores.VOL6.Swordsman.coreSystem.Swordsman;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.main.coreConfig;
 import org.core.playerSettings.persistentPlayerHashMap;
 

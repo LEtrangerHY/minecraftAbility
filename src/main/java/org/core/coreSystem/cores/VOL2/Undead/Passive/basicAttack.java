@@ -23,7 +23,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.core.coreSystem.cores.VOL2.Undead.coreSystem.Undead;
-import org.core.effect.crowdControl.ForceDamage;
+import org.core.effect.damageSystem.ForceDamage;
 import org.core.level.LevelingManager;
 import org.core.models.coresObj.bulletModel;
 

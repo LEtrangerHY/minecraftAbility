@@ -45,7 +45,9 @@ public class R implements SkillBase {
         World world = player.getWorld();
         Location feet = player.getLocation();
 
-        config.r_Guard_Start.put(player.getUniqueId(), Bukkit.getCurrentTick());
+        int now = Bukkit.getCurrentTick();
+        config.r_Guard_Saved.put(player.getUniqueId(), mask.guard(player, now));
+        config.r_Guard_Start.put(player.getUniqueId(), now);
 
         Vector dir = player.getEyeLocation().getDirection();
         dir.setY(Math.max(config.r_Pitch_Min, Math.min(config.r_Pitch_Max, dir.getY())));
@@ -120,7 +122,9 @@ public class R implements SkillBase {
                 }
 
                 if (tick % 4 == 0 && mask.phase(player) == ironMask.MASKED) {
-                    double strength = (mask.guard(player, Bukkit.getCurrentTick()) - config.mask_Guard) / (config.r_Guard - config.mask_Guard);
+                    double saved = config.r_Guard_Saved.getOrDefault(player.getUniqueId(), config.r_Guard);
+                    double span = config.r_Guard - saved;
+                    double strength = span <= 1e-6 ? 0.0 : (mask.guard(player, Bukkit.getCurrentTick()) - saved) / span;
                     int points = (int) Math.round(4 + 10 * strength);
                     Location chest = player.getLocation().add(0, 1.1, 0);
                     double spin = tick * 0.15;

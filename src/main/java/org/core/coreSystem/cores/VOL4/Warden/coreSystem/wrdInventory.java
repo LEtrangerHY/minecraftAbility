@@ -70,7 +70,7 @@ public class wrdInventory extends absInventory {
             lore.add(Component.text("장착 : 메인핸드에 네더라이트 도끼 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 머리에 철면피(위더 스켈레톤 해골)가 귀속되어 벗을 수 없으며, 쓰고 있는 동안 시야가 좁아진다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("철면피 : 받는 피해가 66% 감소하고 넉백 저항을 50% 얻는다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("철면피 : 받는 피해가 90% 감소하고 넉백 저항을 50% 얻는다. 분노가 쌓여 가면에 금이 갈수록 피해 감소량이 줄어든다. (최소 66%)").color(NamedTextColor.GREEN));
             lore.add(Component.text("감소된 피해가 누적될수록 공격력이 최대 20% 증가하며, 최대 체력의 44%만큼 누적되면 가면이 깨진다. (8초간 피격되지 않으면 누적량이 서서히 줄어듦)").color(NamedTextColor.GREEN));
             lore.add(Component.text("광폭 : 가면이 깨지면 6초간 받는 피해가 40% 증가하는 대신, 공격력이 50%, 이동 속도가 30% 증가한다.").color(NamedTextColor.GREEN));
             lore.add(Component.text("광폭이 끝나면 4초간 맨얼굴로 숨을 고르며, 받는 피해 증가가 서서히 사라지고 최대 체력의 44%만큼 체력이 서서히 차오른다. 이후 다시 철면피를 쓴다.").color(NamedTextColor.GREEN));
@@ -96,7 +96,7 @@ public class wrdInventory extends absInventory {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("바라보는 방향으로 돌진하며, 돌진하는 동안 주위 4블록 안에 들어온 적들을 함께 끌고 간다. (충돌 피해 없음)").color(NamedTextColor.GREEN));
             lore.add(Component.text("돌진 중에도 피해와 군중 제어를 받으며, 기절·경직·고정되거나 밀려나면 돌진이 끊긴다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("시전 즉시 철면피의 피해 감소량이 100%로 상승하고, 6초에 걸쳐 66%로 서서히 돌아온다. (가면을 쓰고 있을 때만 적용, 무적은 아님)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("시전 순간의 피해 감소량을 기억한 뒤 100%로 상승시키고, 6초에 걸쳐 기억한 수치로 서서히 돌아온다. 효과 동안은 금이 가도 감소량이 줄지 않는다. (가면을 쓰고 있을 때만 적용, 무적은 아님)").color(NamedTextColor.GREEN));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             return lore;
         }

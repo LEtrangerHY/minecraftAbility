@@ -1,10 +1,11 @@
-package org.core.effect.crowdControl;
+package org.core.effect.buff;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.core.effect.crowdControl.Effects;
 
 import java.util.Map;
 import java.util.HashMap;
