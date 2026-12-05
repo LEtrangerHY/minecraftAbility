@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.core.coreSystem.cores.VOL4.Warden.coreSystem.Warden;
+import org.core.effect.crowdControl.Stun;
 import org.core.models.absModelSystem.modelManager;
 
 import java.util.ArrayList;
@@ -50,15 +51,55 @@ public class signalSense {
         return config.signal_Speed_Max * curve(warden);
     }
 
-    private void gain(Player warden, Location source, double base) {
-        if (source.getWorld() != warden.getWorld()) return;
-        double distance = source.distance(warden.getLocation());
-        if (distance > config.signal_Radius) return;
+    public boolean silenced(Player warden) {
+        Integer start = config.q_Start.get(warden.getUniqueId());
+        if (start == null) return false;
+        if (Bukkit.getCurrentTick() - start >= config.q_Duration) {
+            config.q_Start.remove(warden.getUniqueId());
+            config.q_Heard.remove(warden.getUniqueId());
+            return false;
+        }
+        return true;
+    }
 
-        double factor = Math.max(config.signal_Min_Factor, 1.0 - distance / config.signal_Radius);
+    public double radius(Player warden) {
+        return config.signal_Radius * (silenced(warden) ? 1.0 + config.q_Range_Bonus : 1.0);
+    }
+
+    private void gain(Player warden, Location source, double base, Entity actor) {
+        if (source.getWorld() != warden.getWorld()) return;
+        double radius = radius(warden);
+        double distance = source.distance(warden.getLocation());
+        if (distance > radius) return;
+
+        double factor = Math.max(config.signal_Min_Factor, 1.0 - distance / radius);
         config.signal.put(warden.getUniqueId(), Math.min(config.signal_Max, value(warden) + base * factor));
         config.signal_Last.put(warden.getUniqueId(), Bukkit.getCurrentTick());
         receive(warden, source, base, distance);
+        hush(warden, actor, base * factor);
+    }
+
+    private void hush(Player warden, Entity actor, double amount) {
+        if (actor == null || !silenced(warden) || !sensed(warden, actor)) return;
+        if (actor.getLocation().distance(warden.getLocation()) > radius(warden)) return;
+
+        HashMap<UUID, Double> heard = config.q_Heard.computeIfAbsent(warden.getUniqueId(), k -> new HashMap<>());
+        double total = heard.getOrDefault(actor.getUniqueId(), 0.0) + amount;
+        if (total < config.q_Threshold) {
+            heard.put(actor.getUniqueId(), total);
+            return;
+        }
+
+        heard.put(actor.getUniqueId(), 0.0);
+        new Stun(actor, config.q_Stun).applyEffect(warden);
+
+        World world = actor.getWorld();
+        Location head = actor.getLocation().add(0, ((LivingEntity) actor).getHeight() + 0.2, 0);
+        world.spawnParticle(Particle.SCULK_CHARGE_POP, head, 14, 0.3, 0.2, 0.3, 0.04);
+        world.spawnParticle(Particle.SCULK_SOUL, actor.getLocation().add(0, 0.2, 0), 6, 0.3, 0.05, 0.3, 0.03);
+        world.playSound(head, Sound.BLOCK_SCULK_SENSOR_CLICKING, 1.2f, 1.4f);
+        world.playSound(head, Sound.BLOCK_SCULK_CATALYST_BLOOM, 1.0f, 0.8f);
+        warden.playSound(warden.getLocation(), Sound.ENTITY_WARDEN_TENDRIL_CLICKS, 1.0f, 1.0f);
     }
 
     private void receive(Player warden, Location source, double base, double distance) {
@@ -86,7 +127,7 @@ public class signalSense {
 
     private void ring(Player warden, int now) {
         double curve = curve(warden);
-        double r = config.signal_Radius;
+        double r = radius(warden);
         Location center = warden.getLocation();
         double y = center.getY() + 0.15;
         int r0 = (int) (SCULK_DIM.getRed() + (SCULK_GLOW.getRed() - SCULK_DIM.getRed()) * curve);
@@ -148,7 +189,7 @@ public class signalSense {
         boolean move = now % config.signal_Move_Interval == 0;
         if (!air && !move) return;
 
-        double r = config.signal_Radius;
+        double r = radius(warden);
         List<Entity> nearby = new ArrayList<>();
         for (Entity entity : warden.getWorld().getNearbyEntities(warden.getLocation(), r, r, r)) {
             if (sensed(warden, entity) && entity.getLocation().distance(warden.getLocation()) <= r) nearby.add(entity);
@@ -161,7 +202,7 @@ public class signalSense {
                 int airborne = before.getOrDefault(entity.getUniqueId(), 0);
                 if (entity.isOnGround()) {
                     boolean sneaking = entity instanceof Player player && player.isSneaking();
-                    if (airborne >= config.signal_Air_Ticks && !sneaking) gain(warden, entity.getLocation(), config.gain_Land);
+                    if (airborne >= config.signal_Air_Ticks && !sneaking) gain(warden, entity.getLocation(), config.gain_Land, entity);
                     after.put(entity.getUniqueId(), 0);
                 } else {
                     after.put(entity.getUniqueId(), airborne + 2);
@@ -185,12 +226,12 @@ public class signalSense {
 
                 if (entity instanceof Player player) {
                     if (player.isSneaking()) continue;
-                    if (player.isSprinting() && moved > config.walk_Distance) gain(warden, spot, config.gain_Run);
-                    else if (moved > config.walk_Distance) gain(warden, spot, config.gain_Walk);
+                    if (player.isSprinting() && moved > config.walk_Distance) gain(warden, spot, config.gain_Run, entity);
+                    else if (moved > config.walk_Distance) gain(warden, spot, config.gain_Walk, entity);
                 } else if (moved > config.run_Distance) {
-                    gain(warden, spot, config.gain_Run);
+                    gain(warden, spot, config.gain_Run, entity);
                 } else if (moved > config.walk_Distance) {
-                    gain(warden, spot, config.gain_Walk);
+                    gain(warden, spot, config.gain_Walk, entity);
                 }
             }
             config.trace_Spot.put(uuid, after);
@@ -199,13 +240,13 @@ public class signalSense {
 
     public void skill(Player caster) {
         for (Player warden : wardens()) {
-            if (warden != caster) gain(warden, caster.getLocation(), config.gain_Skill);
+            if (warden != caster) gain(warden, caster.getLocation(), config.gain_Skill, caster);
         }
     }
 
     public void projectile(Entity projectile, Object shooter) {
         for (Player warden : wardens()) {
-            if (shooter != warden) gain(warden, projectile.getLocation(), config.gain_Projectile);
+            if (shooter != warden) gain(warden, projectile.getLocation(), config.gain_Projectile, shooter instanceof Entity e ? e : null);
         }
     }
 
@@ -213,8 +254,8 @@ public class signalSense {
         if (causer == null) return;
         for (Player warden : wardens()) {
             if (causer == warden) continue;
-            if (victim == warden) gain(warden, causer.getLocation(), config.gain_Self_Hit);
-            else gain(warden, victim.getLocation(), config.gain_Other_Hit);
+            if (victim == warden) gain(warden, causer.getLocation(), config.gain_Self_Hit, causer);
+            else gain(warden, victim.getLocation(), config.gain_Other_Hit, causer);
         }
     }
 

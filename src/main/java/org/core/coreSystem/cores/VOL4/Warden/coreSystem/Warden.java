@@ -64,6 +64,36 @@ public class Warden {
     public HashMap<UUID, Integer> r_Guard_Start = new HashMap<>();
     public HashMap<UUID, Double> r_Guard_Saved = new HashMap<>();
 
+    //Q
+    public long q_Skill_Cool = 16000;
+    public int q_Duration = 120;
+    public double q_Range_Bonus = 0.6;
+    public double q_Threshold = 20;
+    public long q_Stun = 1000;
+    public HashMap<UUID, Integer> q_Start = new HashMap<>();
+    public HashMap<UUID, HashMap<UUID, Double>> q_Heard = new HashMap<>();
+
+    //F
+    public long f_Skill_Cool = 40000;
+    public int f_Window = 80;
+    public long f_Stun = 2000;
+    public long f_Stun_Berserk = 3000;
+    public int f_Chops = 4;
+    public int f_Chops_Berserk = 6;
+    public int f_Chop_Interval = 8;
+    public int f_Raise_Frames = 2;
+    public int f_Swing_Frames = 3;
+    public double f_Raise_Angle = 115;
+    public double f_Strike_Angle = -45;
+    public double f_Swing_Ease = 1.8;
+    public double f_Roll = 14;
+    public double f_Chop_Damage = 5;
+    public double f_Dash_Speed = 1.6;
+    public int f_Dash_Ticks = 10;
+    public double f_Reach_Distance = 2.6;
+    public double f_Hold_Distance = 4.0;
+    public HashMap<UUID, Integer> f_Empower = new HashMap<>();
+
     //mask
     public double mask_Guard_Max = 0.9;
     public double mask_Guard_Min = 0.66;
@@ -141,6 +171,9 @@ public class Warden {
         signal_Last.remove(uuid);
         r_Guard_Start.remove(uuid);
         r_Guard_Saved.remove(uuid);
+        f_Empower.remove(uuid);
+        q_Start.remove(uuid);
+        q_Heard.remove(uuid);
         basic_Descend.remove(uuid);
         basic_Tilt_Last.remove(uuid);
         signal_Vibe.remove(uuid);

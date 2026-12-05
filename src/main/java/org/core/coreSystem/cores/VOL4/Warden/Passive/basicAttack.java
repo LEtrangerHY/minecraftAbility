@@ -94,13 +94,13 @@ public class basicAttack {
         Particle.DustTransition body = new Particle.DustTransition(mix(NETHERITE, SCULK, curve * 0.6), SHADOW, 0.9f);
 
         world.playSound(pivot, Sound.ENTITY_WARDEN_HEARTBEAT, 0.7f, 0.8f);
-        boolean lunge = descend && aimed(player);
+        boolean lunge = descend && aim(player) != null;
         burden(player, true);
 
         swing(player, forward, side, normal, half, descend ? -1 : 1, ticks, windupTicks, edge, body, curve, (float) (0.15 * tempo), lunge);
     }
 
-    private boolean aimed(Player player) {
+    public LivingEntity aim(Player player) {
         World world = player.getWorld();
         Location eye = player.getEyeLocation();
         Vector look = eye.getDirection().normalize();
@@ -110,7 +110,7 @@ public class basicAttack {
         if (block != null) limit = block.getHitPosition().distance(eye.toVector());
 
         RayTraceResult hit = world.rayTraceEntities(eye, look, limit, config.basic_Aim_Width, e -> isTarget(player, e));
-        return hit != null && hit.getHitEntity() instanceof LivingEntity;
+        return hit != null && hit.getHitEntity() instanceof LivingEntity target ? target : null;
     }
 
     private void lunge(Player player) {
@@ -130,6 +130,7 @@ public class basicAttack {
         Set<UUID> struck = new HashSet<>();
         double radius = config.basic_Reach;
         double start = -half * sign;
+        double baseY = player.getLocation().getY() + config.basic_Height;
 
         new BukkitRunnable() {
             int windup = 0;
@@ -144,7 +145,8 @@ public class basicAttack {
                     return;
                 }
 
-                Location pivot = player.getLocation().add(0, config.basic_Height, 0);
+                Location pivot = player.getLocation();
+                pivot.setY(baseY);
 
                 if (windup < windupTicks) {
                     windup++;

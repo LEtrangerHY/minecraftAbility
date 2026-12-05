@@ -69,8 +69,8 @@ public class wrdCore extends absCore {
         this.attack = new basicAttack(config, plugin, signal, mask);
 
         this.Rskill = new R(config, plugin, attack, mask);
-        this.Qskill = new Q();
-        this.Fskill = new F();
+        this.Qskill = new Q(config, plugin, signal);
+        this.Fskill = new F(config, plugin, mask);
 
         absCore.skillCastListener = signal::skill;
 
@@ -155,6 +155,14 @@ public class wrdCore extends absCore {
         if (used != null && Bukkit.getCurrentTick() - used <= 1) return;
 
         if (cool.isReloading(player, "L")) return;
+
+        if (config.basic_Descend.contains(player.getUniqueId()) && Fskill.isEmpowered(player)) {
+            LivingEntity target = attack.aim(player);
+            if (target != null) {
+                cool.setCooldown(player, Fskill.seize(player, target), "L");
+                return;
+            }
+        }
 
         cool.setCooldown(player, attack.cooldown(player), "L");
         attack.attack(player);
@@ -303,12 +311,12 @@ public class wrdCore extends absCore {
 
     @Override
     protected boolean isQCondition(Player player) {
-        return false;
+        return true;
     }
 
     @Override
     protected boolean isFCondition(Player player) {
-        return false;
+        return true;
     }
 
     @Override
@@ -342,12 +350,12 @@ public class wrdCore extends absCore {
 
             @Override
             public long getQcooldown(Player player) {
-                return config.Q_COOLDOWN.getOrDefault(player.getUniqueId(), 0L);
+                return config.Q_COOLDOWN.getOrDefault(player.getUniqueId(), config.q_Skill_Cool);
             }
 
             @Override
             public long getFcooldown(Player player) {
-                return config.F_COOLDOWN.getOrDefault(player.getUniqueId(), 0L);
+                return config.F_COOLDOWN.getOrDefault(player.getUniqueId(), config.f_Skill_Cool);
             }
         };
     }
