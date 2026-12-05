@@ -46,14 +46,18 @@ public class wrdInventory extends absInventory {
     protected Component getName(Player player, String skill) {
         return switch (skill) {
             case "main" -> Component.text("WARDEN");
-            case "R", "Q", "F" -> Component.text("???");
+            case "R" -> Component.text("Juggernaut");
+            case "Q", "F" -> Component.text("???");
             default -> Component.text("???");
         };
     }
 
     @Override
     protected Material getTotem(Player player, String skill) {
-        return Material.BARRIER;
+        return switch (skill) {
+            case "R" -> Material.HEAVY_CORE;
+            default -> Material.BARRIER;
+        };
     }
 
     @Override
@@ -65,15 +69,34 @@ public class wrdInventory extends absInventory {
             lore.add(Component.text("타입 : 탱커").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 네더라이트 도끼 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("철면피 : 머리에 귀속된 가면. 쓰고 있는 동안 시야가 좁아지는 대신 받는 피해가 90% 감소하고 넉백 저항을 얻는다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("감소된 피해가 쌓일수록 공격력이 최대 20% 증가하며, 최대 체력의 44%만큼 쌓이면 가면이 깨진다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("광폭(6초) : 시야가 트이고 받는 피해가 40% 증가하는 대신, 공격력 50%, 이동 속도 30%가 증가한다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("광폭이 끝나면 4초간 맨얼굴로 지내며 받는 피해 증가가 서서히 사라지고, 최대 체력의 44%만큼 체력이 서서히 차오른다. 가면이 다시 씌워지는 즉시 90% 감소가 돌아온다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("신호 : 반경 6칸 안 다른 존재의 움직임과 소리를 감지해 신호가 쌓이며, 신호가 강할수록 공격력(최대 30%)과 이동 속도(최대 25%)가 증가한다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("새 신호가 1.5초간 없으면 신호가 서서히 줄어든다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("공격이 적중하면 구속을 건다. 신호가 강할수록 구속이 강하고 길어진다. (걸려 있는 동안은 갱신되지 않음)").color(NamedTextColor.GREEN));
-            lore.add(Component.text("증가·감소 효과는 모두 합연산으로 적용된다.").color(NamedTextColor.GRAY));
-            lore.add(Component.text("보스바 : Iron Mask / 경험치 바 : 신호").color(NamedTextColor.GRAY));
+            lore.add(Component.text("패시브 : 머리에 철면피(위더 스켈레톤 해골)가 귀속되어 벗을 수 없으며, 쓰고 있는 동안 시야가 좁아진다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("철면피 : 받는 피해가 66% 감소하고 넉백 저항을 50% 얻는다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("감소된 피해가 누적될수록 공격력이 최대 20% 증가하며, 최대 체력의 44%만큼 누적되면 가면이 깨진다. (8초간 피격되지 않으면 누적량이 서서히 줄어듦)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("광폭 : 가면이 깨지면 6초간 받는 피해가 40% 증가하는 대신, 공격력이 50%, 이동 속도가 30% 증가한다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("광폭이 끝나면 4초간 맨얼굴로 숨을 고르며, 받는 피해 증가가 서서히 사라지고 최대 체력의 44%만큼 체력이 서서히 차오른다. 이후 다시 철면피를 쓴다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("신호 : 반경 6블록 안 다른 존재의 이동, 착지, 투사체 발사, 스킬 사용, 피격을 감지해 신호가 쌓인다. (가까울수록, 행동이 클수록 많이 쌓이며, 웅크린 대상은 감지 불가)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("신호가 강할수록 공격력이 최대 30%, 이동 속도가 최대 25% 증가하며, 1.5초간 새 신호가 없으면 서서히 줄어든다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("일반 공격 : 도끼를 낮게 올려 휘두르기와 같은 사선으로 내려 휘두르기를 번갈아 하며, 전방 120° 부채꼴(반경 4.4블록) 안의 모든 대상에게 피해 8을 가하고 살짝 밀쳐낸다. (1.25초마다)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("내려 휘두를 때 8블록 안의 적을 조준하고 있었다면, 선딜레이가 끝나는 순간 바라보는 방향으로 짧게 돌진한다. (무적 없음)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("신호가 강할수록 휘두르는 각도가 넓어져 최대 360°까지 확장되며, 궤적이 스컬크 빛으로 물든다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("신호가 강할수록 휘두르는 동작이 빨라지고 공격 간격이 짧아지며, 광폭 중에는 최대로 빨라진다. (최대 0.6초마다)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("공격 적중 시 신호 세기에 따라 구속 III(2초) / IV(3초) / V(4초)를 건다. (걸려 있는 동안은 갱신되지 않음)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("분노 누적량은 보스바, 신호는 경험치 바에 표시되며, 모든 증가·감소 효과는 합연산으로 적용된다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            lore.add(Component.text(""));
+            lore.add(Component.text("메뉴북 아이템 없어도 인벤토리 화면에서 네더라이트 도끼를 우클릭해서 메뉴 화면 진입 가능").color(NamedTextColor.AQUA));
+            return lore;
+        }
+
+        if (skill.equals("R")) {
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            lore.add(Component.text("타입 : 이동").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("시스템 : 강화").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("대상 : 자신/적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+            lore.add(Component.text("바라보는 방향으로 돌진하며, 돌진하는 동안 주위 4블록 안에 들어온 적들을 함께 끌고 간다. (충돌 피해 없음)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("돌진 중에도 피해와 군중 제어를 받으며, 기절·경직·고정되거나 밀려나면 돌진이 끊긴다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("시전 즉시 철면피의 피해 감소량이 100%로 상승하고, 6초에 걸쳐 66%로 서서히 돌아온다. (가면을 쓰고 있을 때만 적용, 무적은 아님)").color(NamedTextColor.GREEN));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             return lore;
         }

@@ -1,8 +1,13 @@
 package org.core.coreSystem.cores.VOL4.Warden.Passive;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.Vibration;
+import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -20,6 +25,9 @@ import java.util.UUID;
 
 public class signalSense {
 
+    private static final Color SCULK_DIM = Color.fromRGB(8, 52, 62);
+    private static final Color SCULK_GLOW = Color.fromRGB(40, 220, 235);
+
     private final Warden config;
 
     public signalSense(Warden config) {
@@ -30,7 +38,7 @@ public class signalSense {
         return config.signal.getOrDefault(warden.getUniqueId(), 0.0);
     }
 
-    private double curve(Player warden) {
+    public double curve(Player warden) {
         return Math.pow(Math.min(1.0, value(warden) / config.signal_Max), config.signal_Curve);
     }
 
@@ -50,6 +58,60 @@ public class signalSense {
         double factor = Math.max(config.signal_Min_Factor, 1.0 - distance / config.signal_Radius);
         config.signal.put(warden.getUniqueId(), Math.min(config.signal_Max, value(warden) + base * factor));
         config.signal_Last.put(warden.getUniqueId(), Bukkit.getCurrentTick());
+        receive(warden, source, base, distance);
+    }
+
+    private void receive(Player warden, Location source, double base, double distance) {
+        UUID uuid = warden.getUniqueId();
+        int now = Bukkit.getCurrentTick();
+        boolean loud = base >= config.signal_Vibe_Loud;
+        if (!loud && now - config.signal_Vibe.getOrDefault(uuid, Integer.MIN_VALUE / 2) < config.signal_Vibe_Gap) return;
+        config.signal_Vibe.put(uuid, now);
+
+        World world = warden.getWorld();
+        Location origin = source.clone().add(0, 0.6, 0);
+        int arrival = Math.max(4, (int) Math.round(distance * 2));
+        world.spawnParticle(Particle.VIBRATION, origin, 1, new Vibration(new Vibration.Destination.EntityDestination(warden), arrival));
+        world.spawnParticle(Particle.SCULK_CHARGE_POP, origin, loud ? 6 : 2, 0.15, 0.1, 0.15, 0.02);
+        warden.playSound(warden.getLocation(), Sound.BLOCK_SCULK_SENSOR_CLICKING, loud ? 0.7f : 0.35f, 0.8f + (float) Math.min(1.0, base / 12.0) * 0.6f);
+    }
+
+    private int tier(double signal) {
+        int step = 0;
+        for (int i = 0; i < config.slow_Steps.size(); i++) {
+            if (signal >= config.slow_Steps.get(i)) step = i;
+        }
+        return step;
+    }
+
+    private void ring(Player warden, int now) {
+        double curve = curve(warden);
+        double r = config.signal_Radius;
+        Location center = warden.getLocation();
+        double y = center.getY() + 0.15;
+        int r0 = (int) (SCULK_DIM.getRed() + (SCULK_GLOW.getRed() - SCULK_DIM.getRed()) * curve);
+        int g0 = (int) (SCULK_DIM.getGreen() + (SCULK_GLOW.getGreen() - SCULK_DIM.getGreen()) * curve);
+        int b0 = (int) (SCULK_DIM.getBlue() + (SCULK_GLOW.getBlue() - SCULK_DIM.getBlue()) * curve);
+        Particle.DustTransition dust = new Particle.DustTransition(Color.fromRGB(r0, g0, b0), SCULK_DIM, (float) (0.6 + 0.5 * curve));
+        double spin = now * 0.01;
+        int points = config.signal_Ring_Points;
+        for (int i = 0; i < points; i++) {
+            double theta = spin + Math.PI * 2 * i / points;
+            Location p = new Location(center.getWorld(), center.getX() + Math.cos(theta) * r, y, center.getZ() + Math.sin(theta) * r);
+            warden.spawnParticle(Particle.DUST_COLOR_TRANSITION, p, 1, 0, 0, 0, 0, dust);
+        }
+    }
+
+    private void shriek(Player warden, int tier) {
+        World world = warden.getWorld();
+        Location center = warden.getLocation();
+        world.spawnParticle(Particle.SHRIEK, center.clone().add(0, 0.5, 0), 1, 0, 0, 0, 0, 0);
+        int points = 24;
+        for (int i = 0; i < points; i++) {
+            double theta = Math.PI * 2 * i / points;
+            world.spawnParticle(Particle.SCULK_SOUL, center.clone().add(Math.cos(theta) * 0.8, 0.2, Math.sin(theta) * 0.8), 0, Math.cos(theta), 0.15, Math.sin(theta), 0.12);
+        }
+        world.playSound(center, Sound.BLOCK_SCULK_SHRIEKER_SHRIEK, 0.5f + tier * 0.2f, 1.3f - tier * 0.15f);
     }
 
     private boolean sensed(Player warden, Entity entity) {
@@ -74,6 +136,13 @@ public class signalSense {
             if (faded <= 0) config.signal.remove(uuid);
             else config.signal.put(uuid, faded);
         }
+
+        int tier = tier(value(warden));
+        int lastTier = config.signal_Tier.getOrDefault(uuid, 0);
+        if (tier > lastTier) shriek(warden, tier);
+        if (tier != lastTier) config.signal_Tier.put(uuid, tier);
+
+        if (now % config.signal_Ring_Interval == 0) ring(warden, now);
 
         boolean air = now % 2 == 0;
         boolean move = now % config.signal_Move_Interval == 0;
@@ -153,11 +222,7 @@ public class signalSense {
         UUID id = target.getUniqueId();
         if (config.slowed_Until.getOrDefault(id, Integer.MIN_VALUE) > now) return;
 
-        double signal = value(warden);
-        int step = 0;
-        for (int i = 0; i < config.slow_Steps.size(); i++) {
-            if (signal >= config.slow_Steps.get(i)) step = i;
-        }
+        int step = tier(value(warden));
         int ticks = config.slow_Ticks.get(step);
         target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, ticks, config.slow_Levels.get(step), false, true, true));
         config.slowed_Until.put(id, now + ticks);

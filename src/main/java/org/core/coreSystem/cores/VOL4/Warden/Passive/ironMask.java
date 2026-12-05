@@ -27,6 +27,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
 import org.core.coreSystem.cores.VOL4.Warden.coreSystem.Warden;
 
 import java.util.UUID;
@@ -37,8 +38,9 @@ public class ironMask {
     public static final int BERSERK = 1;
     public static final int BARE = 2;
 
-    private static final Particle.DustOptions RAGE = new Particle.DustOptions(Color.fromRGB(150, 12, 18), 1.0f);
-    private static final Particle.DustOptions ASH = new Particle.DustOptions(Color.fromRGB(40, 40, 44), 1.1f);
+    private static final Particle.DustTransition RAGE = new Particle.DustTransition(Color.fromRGB(170, 14, 20), Color.fromRGB(30, 4, 6), 1.1f);
+    private static final Particle.DustTransition EMBER = new Particle.DustTransition(Color.fromRGB(230, 60, 40), Color.fromRGB(90, 10, 10), 0.8f);
+    private static final Particle.DustTransition ASH = new Particle.DustTransition(Color.fromRGB(70, 70, 76), Color.fromRGB(20, 20, 22), 0.9f);
 
     private final Warden config;
     private final NamespacedKey maskKey;
@@ -110,8 +112,25 @@ public class ironMask {
                 int elapsed = now - config.phase_Start.getOrDefault(player.getUniqueId(), now);
                 yield config.broken_Taken * Math.max(0.0, 1.0 - elapsed / (double) config.bare_Ticks);
             }
-            default -> -config.mask_Guard;
+            default -> -guard(player, now);
         };
+    }
+
+    public double guard(Player player, int now) {
+        UUID uuid = player.getUniqueId();
+        Integer start = config.r_Guard_Start.get(uuid);
+        if (start == null) return config.mask_Guard;
+
+        int elapsed = now - start;
+        if (elapsed >= config.r_Guard_Ticks) {
+            config.r_Guard_Start.remove(uuid);
+            return config.mask_Guard;
+        }
+        if (elapsed < config.r_Guard_Hold) return config.r_Guard;
+
+        double t = (elapsed - config.r_Guard_Hold) / (double) (config.r_Guard_Ticks - config.r_Guard_Hold);
+        double eased = t * t * (3 - 2 * t);
+        return config.r_Guard + (config.mask_Guard - config.r_Guard) * eased;
     }
 
     public double power(Player player) {
@@ -143,8 +162,14 @@ public class ironMask {
 
         World world = player.getWorld();
         Location head = player.getEyeLocation();
-        world.spawnParticle(Particle.ITEM, head, 24, 0.25, 0.25, 0.25, 0.12, ItemStack.of(Warden.MASK));
-        world.spawnParticle(Particle.DUST, head, 30, 0.4, 0.4, 0.4, 0, RAGE);
+        ItemStack shard = ItemStack.of(Warden.MASK);
+        for (int i = 0; i < 18; i++) {
+            double theta = Math.PI * 2 * i / 18;
+            Vector dir = new Vector(Math.cos(theta), 0.25 + Math.random() * 0.35, Math.sin(theta));
+            world.spawnParticle(Particle.ITEM, head.clone().add(dir.clone().multiply(0.3)), 0, dir.getX(), dir.getY(), dir.getZ(), 0.22, shard);
+            world.spawnParticle(Particle.DUST_COLOR_TRANSITION, head.clone().add(dir.clone().multiply(0.6)), 2, 0.05, 0.05, 0.05, 0, RAGE);
+        }
+        world.spawnParticle(Particle.DUST_COLOR_TRANSITION, player.getLocation().add(0, 1.0, 0), 30, 0.45, 0.6, 0.45, 0, EMBER);
         world.spawnParticle(Particle.LARGE_SMOKE, head, 10, 0.3, 0.3, 0.3, 0.03);
         world.playSound(head, Sound.ITEM_SHIELD_BREAK, 1.0f, 0.6f);
         world.playSound(head, Sound.ENTITY_WITHER_BREAK_BLOCK, 0.6f, 0.8f);
@@ -157,9 +182,7 @@ public class ironMask {
         int elapsed = now - config.phase_Start.getOrDefault(uuid, now);
 
         if (phase == BERSERK) {
-            if (now % 4 == 0) {
-                player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(0, 1.0, 0), 4, 0.35, 0.5, 0.35, 0, RAGE);
-            }
+            if (now % 2 == 0) aura(player, elapsed);
             if (elapsed >= config.berserk_Ticks) {
                 config.phase.put(uuid, BARE);
                 config.phase_Start.put(uuid, now);
@@ -167,14 +190,22 @@ public class ironMask {
             }
         } else if (phase == BARE) {
             mend(player);
+            if (now % 3 == 0) reform(player, elapsed);
             if (elapsed >= config.bare_Ticks) {
                 config.phase.put(uuid, MASKED);
                 config.phase_Start.put(uuid, now);
                 equip(player);
-                player.getWorld().spawnParticle(Particle.DUST, player.getEyeLocation(), 12, 0.25, 0.25, 0.25, 0, ASH);
+                Location head = player.getEyeLocation();
+                for (int i = 0; i < 14; i++) {
+                    double theta = Math.PI * 2 * i / 14;
+                    player.getWorld().spawnParticle(Particle.DUST_COLOR_TRANSITION, head.clone().add(Math.cos(theta) * 0.35, 0, Math.sin(theta) * 0.35), 1, 0, 0, 0, 0, ASH);
+                }
+                player.getWorld().spawnParticle(Particle.SMOKE, head, 6, 0.15, 0.15, 0.15, 0.01);
                 player.getWorld().playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_NETHERITE, 1.0f, 0.7f);
+                player.getWorld().playSound(player.getLocation(), Sound.BLOCK_ANVIL_LAND, 0.4f, 0.6f);
             }
         } else {
+            if (now % 10 == 0 && fill(player) >= config.rage_Crack) crack(player);
             int hurt = config.rage_Hurt.getOrDefault(uuid, now - config.rage_Decay_Delay);
             if (now - hurt >= config.rage_Decay_Delay) {
                 double rage = config.rage.getOrDefault(uuid, 0.0) - threshold(player) * config.rage_Decay_Rate / 20.0;
@@ -187,6 +218,41 @@ public class ironMask {
             enforce(player);
             knockback(player, now);
         }
+    }
+
+    private void aura(Player player, int elapsed) {
+        World world = player.getWorld();
+        Location base = player.getLocation();
+        double height = (elapsed % 20) / 20.0 * 2.0;
+        for (int i = 0; i < 2; i++) {
+            double theta = elapsed * 0.45 + Math.PI * i;
+            Location p = base.clone().add(Math.cos(theta) * 0.6, height, Math.sin(theta) * 0.6);
+            world.spawnParticle(Particle.DUST_COLOR_TRANSITION, p, 1, 0.02, 0.02, 0.02, 0, RAGE);
+        }
+        if (Math.random() < 0.3) {
+            world.spawnParticle(Particle.DUST_COLOR_TRANSITION, base.clone().add(0, 0.1, 0), 2, 0.3, 0, 0.3, 0, EMBER);
+        }
+    }
+
+    private void reform(Player player, int elapsed) {
+        World world = player.getWorld();
+        Location head = player.getEyeLocation();
+        double progress = Math.min(1.0, elapsed / (double) config.bare_Ticks);
+        double radius = 0.9 - 0.55 * progress;
+        int points = 6 + (int) (8 * progress);
+        double spin = elapsed * 0.2;
+        for (int i = 0; i < points; i++) {
+            double theta = spin + Math.PI * 2 * i / points;
+            world.spawnParticle(Particle.DUST_COLOR_TRANSITION, head.clone().add(Math.cos(theta) * radius, 0, Math.sin(theta) * radius), 1, 0, 0, 0, 0, ASH);
+        }
+    }
+
+    private void crack(Player player) {
+        World world = player.getWorld();
+        Location head = player.getEyeLocation();
+        world.spawnParticle(Particle.ITEM, head, 2, 0.15, 0.1, 0.15, 0.03, ItemStack.of(Warden.MASK));
+        world.spawnParticle(Particle.DUST_COLOR_TRANSITION, head, 2, 0.2, 0.15, 0.2, 0, EMBER);
+        world.playSound(head, Sound.BLOCK_DEEPSLATE_TILES_HIT, 0.5f, 0.6f);
     }
 
     private void mend(Player player) {
@@ -257,13 +323,13 @@ public class ironMask {
             style = BarStyle.SOLID;
             progress = gauge(player, now);
         } else if (phase == BARE) {
-            title = "Iron Mask - Recovering";
+            title = "RECOVERING...";
             color = BarColor.WHITE;
             style = BarStyle.SOLID;
             progress = Math.min(1.0, elapsed / (double) config.bare_Ticks);
         } else {
             double fill = fill(player);
-            title = fill >= config.rage_Crack ? "Iron Mask - Cracking" : "Iron Mask - Rage";
+            title = fill >= config.rage_Crack ? "CRACKING..." : "Iron Mask";
             color = fill >= config.rage_Crack ? BarColor.PINK : BarColor.PURPLE;
             style = BarStyle.SEGMENTED_10;
             progress = fill;

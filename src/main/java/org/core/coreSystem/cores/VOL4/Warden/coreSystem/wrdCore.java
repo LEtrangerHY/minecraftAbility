@@ -1,5 +1,7 @@
 package org.core.coreSystem.cores.VOL4.Warden.coreSystem;
 
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.boss.BossBar;
@@ -8,6 +10,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockDispenseArmorEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -26,15 +29,20 @@ import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
+import org.core.coreSystem.cores.VOL4.Warden.Passive.basicAttack;
 import org.core.coreSystem.cores.VOL4.Warden.Passive.ironMask;
 import org.core.coreSystem.cores.VOL4.Warden.Passive.signalSense;
 import org.core.coreSystem.cores.VOL4.Warden.Skill.F;
 import org.core.coreSystem.cores.VOL4.Warden.Skill.Q;
 import org.core.coreSystem.cores.VOL4.Warden.Skill.R;
+import org.core.effect.crowdControl.Stun;
+import org.core.effect.effectPlugin.swingEchoGuard;
 import org.core.main.Core;
 import org.core.main.coreConfig;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public class wrdCore extends absCore {
@@ -43,6 +51,8 @@ public class wrdCore extends absCore {
 
     private final ironMask mask;
     private final signalSense signal;
+    private final basicAttack attack;
+    private final Map<UUID, Integer> lastUseTick = new HashMap<>();
 
     private final R Rskill;
     private final Q Qskill;
@@ -56,8 +66,9 @@ public class wrdCore extends absCore {
 
         this.mask = new ironMask(config, plugin);
         this.signal = new signalSense(config);
+        this.attack = new basicAttack(config, plugin, signal, mask);
 
-        this.Rskill = new R();
+        this.Rskill = new R(config, plugin, attack, mask);
         this.Qskill = new Q();
         this.Fskill = new F();
 
@@ -114,8 +125,43 @@ public class wrdCore extends absCore {
         config.managed.add(player.getUniqueId());
     }
 
+    @EventHandler(priority = EventPriority.LOW)
+    public void onVanillaAttack(PrePlayerAttackEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!contains(player) || !hasProperItems(player)) return;
+
+        event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onUseInput(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+
+        Player player = event.getPlayer();
+        if (!contains(player)) return;
+
+        lastUseTick.put(player.getUniqueId(), Bukkit.getCurrentTick());
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onAttackSwing(PlayerArmSwingEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+
+        Player player = event.getPlayer();
+        if (!contains(player) || !hasProperItems(player) || Stun.isStunned(player)) return;
+        if (swingEchoGuard.isEchoPending(player)) return;
+
+        Integer used = lastUseTick.get(player.getUniqueId());
+        if (used != null && Bukkit.getCurrentTick() - used <= 1) return;
+
+        if (cool.isReloading(player, "L")) return;
+
+        cool.setCooldown(player, attack.cooldown(player), "L");
+        attack.attack(player);
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void guard(EntityDamageEvent event) {
+    public void maskGuard(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || !contains(player)) return;
 
         int now = Bukkit.getCurrentTick();
@@ -125,7 +171,7 @@ public class wrdCore extends absCore {
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void power(EntityDamageByEntityEvent event) {
+    public void passiveDamage(EntityDamageByEntityEvent event) {
         if (!(event.getDamageSource().getCausingEntity() instanceof Player player) || !contains(player)) return;
         if (event.getEntity() == player || !(event.getEntity() instanceof LivingEntity)) return;
 
@@ -133,7 +179,7 @@ public class wrdCore extends absCore {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void after(EntityDamageByEntityEvent event) {
+    public void signalHit(EntityDamageByEntityEvent event) {
         Entity victim = event.getEntity();
         Entity causer = event.getDamageSource().getCausingEntity();
 
@@ -146,7 +192,7 @@ public class wrdCore extends absCore {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void launch(ProjectileLaunchEvent event) {
+    public void signalLaunch(ProjectileLaunchEvent event) {
         signal.projectile(event.getEntity(), event.getEntity().getShooter());
     }
 
@@ -252,7 +298,7 @@ public class wrdCore extends absCore {
 
     @Override
     protected boolean isRCondition(Player player) {
-        return false;
+        return true;
     }
 
     @Override
@@ -291,7 +337,7 @@ public class wrdCore extends absCore {
 
             @Override
             public long getRcooldown(Player player) {
-                return config.R_COOLDOWN.getOrDefault(player.getUniqueId(), 0L);
+                return config.R_COOLDOWN.getOrDefault(player.getUniqueId(), config.r_Skill_Cool);
             }
 
             @Override

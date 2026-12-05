@@ -25,8 +25,46 @@ public class Warden {
     public static final Material WEAPON = Material.NETHERITE_AXE;
     public static final Material MASK = Material.WITHER_SKELETON_SKULL;
 
+    //basic
+    public long basic_Attack_Cool = 1250;
+    public long basic_Attack_Cool_Min = 600;
+    public double basic_Damage = 8;
+    public double basic_Reach = 4.4;
+    public double basic_Trail_Inner = 2.2;
+    public double basic_Height = 1.0;
+    public double basic_Angle_Min = 120;
+    public double basic_Angle_Max = 360;
+    public double basic_Tilt = 18;
+    public double basic_Tilt_Jitter = 7;
+    public double basic_Thickness = 1.0;
+    public double basic_Swing_Speed = 40;
+    public double basic_Swing_Speed_Max = 90;
+    public int basic_Windup = 3;
+    public int basic_Windup_Min = 1;
+    public double basic_Ease = 1.8;
+    public double basic_Self_Slow = 0.35;
+    public double basic_Knockback = 0.3;
+    public double basic_Lunge_Range = 8;
+    public double basic_Lunge_Speed = 1.2;
+    public double basic_Aim_Width = 0.3;
+    public HashSet<UUID> basic_Descend = new HashSet<>();
+    public HashMap<UUID, Double> basic_Tilt_Last = new HashMap<>();
+
+    //R
+    public long r_Skill_Cool = 13000;
+    public double r_Radius = 4;
+    public double r_Dash_Speed = 1.2;
+    public double r_Pitch_Min = -0.2;
+    public double r_Pitch_Max = 0.6;
+    public double r_Guard = 1.0;
+    public int r_Guard_Hold = 0;
+    public int r_Guard_Ticks = 120;
+    public int r_Dash_Ticks = 4;
+    public double r_Push_Tolerance = 0.5;
+    public HashMap<UUID, Integer> r_Guard_Start = new HashMap<>();
+
     //mask
-    public double mask_Guard = 0.9;
+    public double mask_Guard = 0.66;
     public double broken_Taken = 0.4;
     public double mask_Knockback = 0.5;
 
@@ -55,6 +93,10 @@ public class Warden {
     public int signal_Air_Ticks = 4;
     public double walk_Distance = 0.4;
     public double run_Distance = 2.5;
+    public int signal_Ring_Interval = 5;
+    public int signal_Ring_Points = 48;
+    public int signal_Vibe_Gap = 4;
+    public double signal_Vibe_Loud = 5;
 
     public double gain_Walk = 1;
     public double gain_Land = 2;
@@ -75,6 +117,8 @@ public class Warden {
     public HashMap<UUID, Integer> phase_Start = new HashMap<>();
     public HashMap<UUID, Double> signal = new HashMap<>();
     public HashMap<UUID, Integer> signal_Last = new HashMap<>();
+    public HashMap<UUID, Integer> signal_Vibe = new HashMap<>();
+    public HashMap<UUID, Integer> signal_Tier = new HashMap<>();
     public HashMap<UUID, Map<UUID, Location>> trace_Spot = new HashMap<>();
     public HashMap<UUID, Map<UUID, Integer>> trace_Air = new HashMap<>();
     public HashMap<UUID, Integer> slowed_Until = new HashMap<>();
@@ -93,6 +137,11 @@ public class Warden {
         phase_Start.remove(uuid);
         signal.remove(uuid);
         signal_Last.remove(uuid);
+        r_Guard_Start.remove(uuid);
+        basic_Descend.remove(uuid);
+        basic_Tilt_Last.remove(uuid);
+        signal_Vibe.remove(uuid);
+        signal_Tier.remove(uuid);
         trace_Spot.remove(uuid);
         trace_Air.remove(uuid);
     }
