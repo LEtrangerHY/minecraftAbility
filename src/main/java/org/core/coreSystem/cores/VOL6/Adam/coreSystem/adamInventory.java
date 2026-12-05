@@ -76,7 +76,7 @@ public class adamInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : -").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 구속자").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 검 종류 아이템 장착, 오프핸드에 사슬 장착.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 충전된 일반 공격(공격 게이지 90% 이상)을 적중시키면 스택을 1개 얻는다. (최대 6개)").color(NamedTextColor.GREEN));

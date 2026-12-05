@@ -72,7 +72,7 @@ public class pyroInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 원거리 메이지").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 메이지").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 블레이즈 막대 장착, 오프핸드는 블레이즈 가루 장전.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 일반 공격 시 전방으로 화염구를 발사한다. (공격 간격 1.4초)").color(NamedTextColor.GREEN));

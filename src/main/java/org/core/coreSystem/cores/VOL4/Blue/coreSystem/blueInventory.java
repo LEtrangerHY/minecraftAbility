@@ -71,7 +71,7 @@ public class blueInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 디버프 메이지").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 메이지").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 영혼 랜턴 장착, 오프핸드에 위더 꽃 장착.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 일반 공격 시 전방으로 영혼 파동을 날려 경로 위의 대상들에게 피해를 가한다. (공격 간격 1.3초)").color(NamedTextColor.GREEN));

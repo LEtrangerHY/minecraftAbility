@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Saboteur.coreSystem;
+package org.core.coreSystem.DUMMY.Saboteur.coreSystem;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -7,7 +7,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.core.main.Core;
@@ -71,7 +70,7 @@ public class sabInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 디버프 암살자").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 암살자").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 가위 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 웅크리기를 0.5초간 유지하면 트랩 타입(스파이크/투사)이 바뀐다. (마지막 수단 중에는 0.2초)").color(NamedTextColor.GREEN));

@@ -76,7 +76,7 @@ public class darmesInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 브루저").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 구속자").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 철퇴 장착, 오프핸드에 사슬 장착.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : F로 쌓은 강타 수치가 있으면 다음 점프가 강타 수치에 비례해 더 높아지며, 쌓인 강타 수치를 모두 사용한다.").color(NamedTextColor.GREEN));

@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Saboteur.coreSystem;
+package org.core.coreSystem.DUMMY.Saboteur.coreSystem;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;

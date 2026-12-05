@@ -71,7 +71,7 @@ public class carpInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 서포터").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 탱커").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 철사 덫 갈고리 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 좌클릭으로 망치를 내려치기 → 올려치기 순서로 번갈아 휘둘러, 궤적에서 처음 닿은 대상 하나에게 피해 6을 가하고 살짝 밀쳐낸다. (0.75초마다)").color(NamedTextColor.GREEN));

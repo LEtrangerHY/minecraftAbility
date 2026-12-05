@@ -71,7 +71,7 @@ public class blazeInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 디버프 메이지").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 메이지").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 영혼 횃불 장착, 오프핸드는 장착 영혼 모래/영혼 흙/영혼 랜턴 장착.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 일반 공격 시 전방 60° 부채꼴로 9블록까지 푸른 불꽃을 방사해 피해를 가한다. (공격 간격 2.6초)").color(NamedTextColor.GREEN));

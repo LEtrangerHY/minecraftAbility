@@ -76,7 +76,7 @@ public class charInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 메이지").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 구속자").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 프리즈머린 크리스탈 장착, 오프핸드에 사슬 장착.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 일반 공격 시 전방으로 유리 탄환을 발사한다. 탄환은 처음 맞은 대상에게 6의 피해를 가한 뒤 폭발하며, 벽에 닿아도 폭발한다. (공격 간격 3초)").color(NamedTextColor.GREEN));

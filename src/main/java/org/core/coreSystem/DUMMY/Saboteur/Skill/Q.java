@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Saboteur.Skill;
+package org.core.coreSystem.DUMMY.Saboteur.Skill;
 
 import org.core.models.coresObj.itemShardModel;
 import org.bukkit.*;
@@ -22,7 +22,7 @@ import org.core.cool.Cool;
 import org.core.effect.damageSystem.ForceDamage;
 import org.core.effect.buff.Invulnerable;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL1.Saboteur.coreSystem.Saboteur;
+import org.core.coreSystem.DUMMY.Saboteur.coreSystem.Saboteur;
 
 import java.util.*;
 

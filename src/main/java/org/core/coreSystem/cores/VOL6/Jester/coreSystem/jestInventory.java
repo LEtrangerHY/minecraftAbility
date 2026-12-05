@@ -71,7 +71,7 @@ public class jestInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 브루저").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 구속자").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : ???").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 자신이 던진 달걀이 블록이나 대상에 맞으면 그 자리로 순간이동하며 트릭쇼를 시작한다.").color(NamedTextColor.GREEN));

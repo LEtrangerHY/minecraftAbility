@@ -72,7 +72,7 @@ public class blossInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 서포터").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 서포팅 메이지").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("장착 : 메인핸드에 분홍 꽃잎 장착, 오프핸드는 장착 금지.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text("패시브 : 일반 공격 시 2.7초 동안 조준하는 방향을 따라 앞으로 뻗어 나가는 꽃잎 물결을 일으켜, 닿은 대상들에게 여러 번 피해를 가한다. (공격 간격 2.7초)").color(NamedTextColor.GREEN));
