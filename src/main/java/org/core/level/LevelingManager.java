@@ -36,7 +36,7 @@ import org.core.coreSystem.cores.VOL2.Rose.coreSystem.Rose;
 import org.core.coreSystem.cores.VOL2.Undead.coreSystem.Undead;
 import org.core.coreSystem.cores.VOL3.Burst.coreSystem.Burst;
 import org.core.coreSystem.cores.VOL3.Cheshire.coreSystem.Cheshire;
-import org.core.coreSystem.cores.VOL3.Stroke.coreSystem.Stroke;
+import org.core.coreSystem.cores._Unused.Stroke.coreSystem.Stroke;
 import org.core.coreSystem.cores.VOL4.Blaze.coreSystem.Blaze;
 import org.core.coreSystem.cores.VOL4.Blue.coreSystem.Blue;
 import org.core.coreSystem.cores.VOL5.Apocalypse.coreSystem.Apocalypse;

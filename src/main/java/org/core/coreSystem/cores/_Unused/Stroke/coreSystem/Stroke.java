@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.coreSystem;
+package org.core.coreSystem.cores._Unused.Stroke.coreSystem;
 
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;

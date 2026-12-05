@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.Skill;
+package org.core.coreSystem.cores._Unused.Stroke.Skill;
 
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -10,7 +10,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL3.Stroke.coreSystem.Stroke;
+import org.core.coreSystem.cores._Unused.Stroke.coreSystem.Stroke;
 
 import java.util.UUID;
 

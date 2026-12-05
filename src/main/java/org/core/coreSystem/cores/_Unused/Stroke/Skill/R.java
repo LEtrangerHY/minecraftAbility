@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.Skill;
+package org.core.coreSystem.cores._Unused.Stroke.Skill;
 
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.bukkit.Bukkit;
@@ -22,7 +22,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL3.Stroke.coreSystem.Stroke;
+import org.core.coreSystem.cores._Unused.Stroke.coreSystem.Stroke;
 import org.core.effect.damageSystem.ForceDamage;
 
 import java.util.HashSet;

@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.coreSystem;
+package org.core.coreSystem.cores._Unused.Stroke.coreSystem;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.Skill;
+package org.core.coreSystem.cores._Unused.Stroke.Skill;
 
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
@@ -20,7 +20,7 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL3.Stroke.coreSystem.Stroke;
+import org.core.coreSystem.cores._Unused.Stroke.coreSystem.Stroke;
 import org.core.effect.buff.Invulnerable;
 
 import java.util.UUID;

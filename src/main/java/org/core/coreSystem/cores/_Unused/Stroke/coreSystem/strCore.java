@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL3.Stroke.coreSystem;
+package org.core.coreSystem.cores._Unused.Stroke.coreSystem;
 
 import org.bukkit.*;
 import org.bukkit.entity.Player;
@@ -14,9 +14,9 @@ import org.core.main.coreConfig;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
-import org.core.coreSystem.cores.VOL3.Stroke.Skill.F;
-import org.core.coreSystem.cores.VOL3.Stroke.Skill.Q;
-import org.core.coreSystem.cores.VOL3.Stroke.Skill.R;
+import org.core.coreSystem.cores._Unused.Stroke.Skill.F;
+import org.core.coreSystem.cores._Unused.Stroke.Skill.Q;
+import org.core.coreSystem.cores._Unused.Stroke.Skill.R;
 
 import java.util.UUID;
 
