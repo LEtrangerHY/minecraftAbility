@@ -1,4 +1,4 @@
-package org.core.coreSystem.DUMMY.Saboteur.Passive;
+package org.core.coreSystem.cores._Unused.Saboteur.Passive;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -8,7 +8,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scoreboard.*;
 import org.core.cool.Cool;
 import org.core.main.coreConfig;
-import org.core.coreSystem.DUMMY.Saboteur.coreSystem.Saboteur;
+import org.core.coreSystem.cores._Unused.Saboteur.coreSystem.Saboteur;
 
 import java.util.*;
 

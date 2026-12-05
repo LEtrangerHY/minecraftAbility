@@ -1,4 +1,4 @@
-package org.core.coreSystem.DUMMY.Saboteur.Skill;
+package org.core.coreSystem.cores._Unused.Saboteur.Skill;
 
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -7,7 +7,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.DUMMY.Saboteur.coreSystem.Saboteur;
+import org.core.coreSystem.cores._Unused.Saboteur.coreSystem.Saboteur;
 
 public class F implements SkillBase {
     private final Saboteur config;

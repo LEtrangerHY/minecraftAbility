@@ -1,4 +1,4 @@
-package org.core.coreSystem.DUMMY.Saboteur.coreSystem;
+package org.core.coreSystem.cores._Unused.Saboteur.coreSystem;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

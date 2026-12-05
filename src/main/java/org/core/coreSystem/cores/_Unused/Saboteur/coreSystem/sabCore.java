@@ -1,4 +1,4 @@
-package org.core.coreSystem.DUMMY.Saboteur.coreSystem;
+package org.core.coreSystem.cores._Unused.Saboteur.coreSystem;
 
 import org.core.models.coresObj.itemShardModel;
 import net.kyori.adventure.text.Component;
@@ -29,10 +29,10 @@ import org.core.main.coreConfig;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
-import org.core.coreSystem.DUMMY.Saboteur.Passive.TrapType;
-import org.core.coreSystem.DUMMY.Saboteur.Skill.F;
-import org.core.coreSystem.DUMMY.Saboteur.Skill.Q;
-import org.core.coreSystem.DUMMY.Saboteur.Skill.R;
+import org.core.coreSystem.cores._Unused.Saboteur.Passive.TrapType;
+import org.core.coreSystem.cores._Unused.Saboteur.Skill.F;
+import org.core.coreSystem.cores._Unused.Saboteur.Skill.Q;
+import org.core.coreSystem.cores._Unused.Saboteur.Skill.R;
 
 import java.util.HashMap;
 import java.util.Map;

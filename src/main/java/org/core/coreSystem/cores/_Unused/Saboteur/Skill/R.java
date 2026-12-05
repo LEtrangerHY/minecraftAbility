@@ -1,4 +1,4 @@
-package org.core.coreSystem.DUMMY.Saboteur.Skill;
+package org.core.coreSystem.cores._Unused.Saboteur.Skill;
 
 import org.core.effect.effectPlugin.swingEchoGuard;
 import org.core.models.coresObj.itemShardModel;
@@ -26,7 +26,7 @@ import org.core.cool.Cool;
 import org.core.effect.damageSystem.ForceDamage;
 import org.core.effect.crowdControl.Stun;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.DUMMY.Saboteur.coreSystem.Saboteur;
+import org.core.coreSystem.cores._Unused.Saboteur.coreSystem.Saboteur;
 
 import java.time.Duration;
 import java.util.ArrayList;
