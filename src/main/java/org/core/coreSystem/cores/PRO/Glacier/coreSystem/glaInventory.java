@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.coreSystem;
+package org.core.coreSystem.cores.PRO.Glacier.coreSystem;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -7,7 +7,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.core.main.Core;
@@ -18,11 +17,11 @@ import org.core.coreSystem.absInventorySystem.absInventory;
 import java.util.ArrayList;
 import java.util.List;
 
-public class bambInventory extends absInventory {
+public class glaInventory extends absInventory {
 
     private final Core plugin;
 
-    public bambInventory(Core plugin, coreConfig config) {
+    public glaInventory(Core plugin, coreConfig config) {
         super(config);
 
         this.plugin = plugin;
@@ -35,22 +34,22 @@ public class bambInventory extends absInventory {
 
     @Override
     protected boolean contains(Player player) {
-        return tag.Bamboo.contains(player);
+        return tag.Glacier.contains(player);
     }
 
     @Override
     protected Material getMainTotem(Player player) {
-        return Material.BAMBOO;
+        return Material.BREEZE_ROD;
     }
 
     @Override
     protected Component getName(Player player, String skill) {
 
         return switch (skill) {
-            case "main" -> Component.text("BAMBOO");
-            case "R" -> Component.text("Reload");
-            case "Q" -> Component.text("Leap");
-            case "F" -> Component.text("MANEUVER");
+            case "main" -> Component.text("GLACIER");
+            case "R" -> Component.text("Freeze");
+            case "Q" -> Component.text("SnowScape");
+            case "F" -> Component.text("FROSTBITE");
             default -> Component.text("???");
         };
     }
@@ -58,9 +57,9 @@ public class bambInventory extends absInventory {
     @Override
     protected Material getTotem(Player player, String skill) {
         return switch (skill) {
-            case "R" -> Material.IRON_NUGGET;
-            case "Q" -> Material.RABBIT_FOOT;
-            case "F" -> Material.FEATHER;
+            case "R" -> Material.ICE;
+            case "Q" -> Material.POWDER_SNOW_BUCKET;
+            case "F" -> Material.BLUE_ICE;
             default -> Material.BARRIER;
         };
     }
@@ -72,18 +71,15 @@ public class bambInventory extends absInventory {
 
         if (skill.equals("main")) {
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("타입 : 기동형 암살자").color(NamedTextColor.LIGHT_PURPLE));
-            lore.add(Component.text("장착 : 메인핸드에 대나무 장착, 오프핸드에 철 조각 장전.").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("타입 : 컨트롤러").color(NamedTextColor.LIGHT_PURPLE));
+            lore.add(Component.text("장착 : 메인핸드에 브리즈 막대 장착, 오프핸드는 푸른 얼음 장전.").color(NamedTextColor.LIGHT_PURPLE));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-            lore.add(Component.text("패시브 : W를 누른 채 좌클릭하면 찌르기(피해 3), S를 누른 채 좌클릭하면 사선 베기(피해 2)가 나간다. (둘 다 누르거나 아무것도 안 누르면 직전과 반대 공격, 처음에는 찌르기)").color(NamedTextColor.GREEN));
-            lore.add(Component.text("베기는 / → \\ → / → \\ 순서로 번갈아 나간다. (사이에 찌르기가 섞여도 순서는 이어진다)").color(NamedTextColor.GREEN));
-            lore.add(Component.text("같은 공격이 연속으로 적중하면 피해 배율이 0.05씩 올라 최대 1.6배가 된다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("창끝에 가까울수록 강하고, 가까이 붙은 대상에게는 피해가 최대 75% 줄어든다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("다른 공격으로 바꾸거나, 빗나가거나, 3초간 공격하지 않으면 배율이 초기화된다.").color(NamedTextColor.GREEN));
-            lore.add(Component.text("죽창에 표창이 장착되어 있으면 찌르기는 2연속(3씩 총 6), 베기는 회전베기(피해 4)가 된다.").color(NamedTextColor.GREEN));
+            lore.add(Component.text("패시브 : 일반 공격 시 전방으로 얼음 파동을 날려 경로 위의 대상들에게 피해를 가한다. (공격 간격 0.8초)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("얼음 파동에 피격된 대상은 60% 확률로 10초간 동상에 걸린다. (가루눈에 빠진 것처럼 지속 피해를 입고 느려짐)").color(NamedTextColor.GREEN));
+            lore.add(Component.text("냉기 피해를 받지 않으며, 얼어붙지 않는다.").color(NamedTextColor.GREEN));
             lore.add(Component.text("------------").color(NamedTextColor.WHITE));
             lore.add(Component.text(""));
-            lore.add(Component.text("메뉴북 아이템 없어도 인벤토리 화면에서 대나무를 우클릭해서 메뉴 화면 진입 가능").color(NamedTextColor.AQUA));
+            lore.add(Component.text("메뉴북 아이템 없어도 인벤토리 화면에서 브리즈 막대를 우클릭해서 메뉴 화면 진입 가능").color(NamedTextColor.AQUA));
             return lore;
         }
 
@@ -91,7 +87,7 @@ public class bambInventory extends absInventory {
         long playerLevel = player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "level"), PersistentDataType.LONG, 0L);
 
         long maxLevel = switch ((int) playerLevel){
-            case 6, 9, 7, 8 -> 5;
+            case 6, 7, 8, 9 -> 5;
             case 10 -> 6;
             default -> 3;
         };
@@ -107,14 +103,12 @@ public class bambInventory extends absInventory {
 
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
                 lore.add(Component.text("타입 : 공격").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("시스템 : 장전").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("대상 : 플레이어/블럭/적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("시스템 : -").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("대상 : 적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("코스트 : 철 조각 1개").color(NamedTextColor.GREEN));
-                lore.add(Component.text("패시브 : 죽창에 표창이 장착되어 있을 시 일반 공격이 강화된다(찌르기 2연속, 회전베기).").color(NamedTextColor.GREEN));
-                lore.add(Component.text("비장착 : 철 조각을 1개 소모해 죽창에 장착한다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("장착 : 전방으로 죽창을 던진다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("명중 : 죽창이 명중된 위치를 기폭시킨다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("전방으로 푸른 얼음 결정을 투사한다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("피격-수면 : 수면 일부를 냉각시킨다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("피격-적 오브젝트 : 적 오브젝트를 냉각시킨다.").color(NamedTextColor.GREEN));
                 break;
             case "Q":
                 requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfQ.get((int) level)) : Component.text("Require EXP : MAX");
@@ -125,19 +119,19 @@ public class bambInventory extends absInventory {
                 lore.add(Component.text("시스템 : -").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("대상 : 적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("위로 도약하며 범위 내에 존재하는 대상들을 상승시킨다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("전방으로 60° 부채꼴 가루눈을 방사한다.").color(NamedTextColor.GREEN));
                 break;
             case "F":
                 requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfF.get((int) level)) : Component.text("Require EXP : MAX");
                 lore.add(requireXp.color(NamedTextColor.AQUA));
 
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("타입 : 효과").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("시스템 : 코스트").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("대상 : 플레이어/적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("타입 : 공격").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("시스템 : 장판").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("대상 : 적 오브젝트/바이옴").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("명중 : 철 조각 6개를 소모해 죽창의 좌표로 입체기동을 시전 한다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("비명중 : 전방으로 돌진한다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("바이옴 : 범위 내의 바이옴을 [차가운 평야] 로 변경한다").color(NamedTextColor.GREEN));
+                lore.add(Component.text("적 오브젝트 : 범위 내의 대상을 밀쳐내고 냉각시킨다.").color(NamedTextColor.GREEN));
                 break;
             default:
                 break;
@@ -156,9 +150,9 @@ public class bambInventory extends absInventory {
         return player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, skill), PersistentDataType.LONG, 0L);
     }
 
-    public List<Long> requireExpOfR = List.of(23L, 50L, 99L, 189L, 290L, 407L);
-    public List<Long> requireExpOfQ = List.of(23L, 50L, 99L, 189L, 290L, 407L);
-    public List<Long> requireExpOfF = List.of(23L, 50L, 99L, 189L, 290L, 407L);
+    public List<Long> requireExpOfR = List.of(22L, 33L, 77L, 112L, 207L, 377L);
+    public List<Long> requireExpOfQ = List.of(22L, 33L, 77L, 112L, 207L, 377L);
+    public List<Long> requireExpOfF = List.of(22L, 33L, 77L, 112L, 207L, 377L);
 
     @Override
     protected void reinforceSkill(Player player, String skill, Long skillLevel, Inventory customInv) {

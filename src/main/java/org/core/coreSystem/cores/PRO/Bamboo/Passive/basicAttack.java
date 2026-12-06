@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.Passive;
+package org.core.coreSystem.cores.PRO.Bamboo.Passive;
 
 import org.bukkit.Color;
 import org.bukkit.FluidCollisionMode;
@@ -19,7 +19,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.core.coreSystem.cores.VOL1.Bamboo.coreSystem.Bamboo;
+import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.Bamboo;
 import org.core.effect.damageSystem.ForceDamage;
 import org.core.models.absModelSystem.modelManager;
 

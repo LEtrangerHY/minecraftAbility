@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.Skill;
+package org.core.coreSystem.cores.PRO.Bamboo.Skill;
 
 import org.bukkit.*;
 import org.bukkit.Particle;
@@ -10,7 +10,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
-import org.core.coreSystem.cores.VOL1.Bamboo.coreSystem.Bamboo;
+import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.Bamboo;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 
 public class Q implements SkillBase {

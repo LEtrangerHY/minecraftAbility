@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.coreSystem;
+package org.core.coreSystem.cores.PRO.Bamboo.coreSystem;
 
 import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
@@ -25,10 +25,10 @@ import org.core.main.coreConfig;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
-import org.core.coreSystem.cores.VOL1.Bamboo.Passive.basicAttack;
-import org.core.coreSystem.cores.VOL1.Bamboo.Skill.F;
-import org.core.coreSystem.cores.VOL1.Bamboo.Skill.Q;
-import org.core.coreSystem.cores.VOL1.Bamboo.Skill.R;
+import org.core.coreSystem.cores.PRO.Bamboo.Passive.basicAttack;
+import org.core.coreSystem.cores.PRO.Bamboo.Skill.F;
+import org.core.coreSystem.cores.PRO.Bamboo.Skill.Q;
+import org.core.coreSystem.cores.PRO.Bamboo.Skill.R;
 import org.core.effect.crowdControl.Stun;
 import org.core.effect.effectPlugin.swingEchoGuard;
 

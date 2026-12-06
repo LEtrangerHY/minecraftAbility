@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.coreSystem;
+package org.core.coreSystem.cores.PRO.Bamboo.coreSystem;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;

@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.Skill;
+package org.core.coreSystem.cores.PRO.Bamboo.Skill;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL1.Bamboo.coreSystem.Bamboo;
+import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.Bamboo;
 import org.core.effect.buff.Invulnerable;
 
 import java.time.Duration;

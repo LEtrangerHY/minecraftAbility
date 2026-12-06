@@ -47,8 +47,8 @@ public class carpInventory extends absInventory {
 
         return switch (skill) {
             case "main" -> Component.text("CARPENTER");
-            case "R" -> Component.text("Torque");
-            case "Q" -> Component.text("Grapple");
+            case "R" -> Component.text("Grapple");
+            case "Q" -> Component.text("Torque");
             case "F" -> Component.text("EASTER");
             default -> Component.text("???");
         };
@@ -57,8 +57,8 @@ public class carpInventory extends absInventory {
     @Override
     protected Material getTotem(Player player, String skill) {
         return switch (skill) {
-            case "R" -> Material.ANVIL;
-            case "Q" -> Material.LEAD;
+            case "R" -> Material.LEAD;
+            case "Q" -> Material.ANVIL;
             case "F" -> Material.TOTEM_OF_UNDYING;
             default -> Material.BARRIER;
         };
@@ -102,19 +102,6 @@ public class carpInventory extends absInventory {
                 lore.add(requireXp.color(NamedTextColor.AQUA));
 
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("타입 : 제어").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("시스템 : -").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("대상 : 적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("갈고리로 전방 140° 부채꼴(반경 4.5)의 발밑을 낮게 쓸어 다리를 건다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("걸린 대상은 피해 3을 받고, 이동이 멈추며 1.5초간 구속 V에 걸린다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("빼앗은 대상들의 이동 속도만큼 3초간 흡수 보호막을 얻는다. (최대 12)").color(NamedTextColor.GREEN));
-                break;
-            case "Q":
-                requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfQ.get((int) level)) : Component.text("Require EXP : MAX");
-                lore.add(requireXp.color(NamedTextColor.AQUA));
-
-                lore.add(Component.text("------------").color(NamedTextColor.WHITE));
                 lore.add(Component.text("타입 : 제어 / 이동").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("시스템 : 입력").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("대상 : 적 오브젝트 / 블록").color(NamedTextColor.LIGHT_PURPLE));
@@ -123,6 +110,19 @@ public class carpInventory extends absInventory {
                 lore.add(Component.text("가만히 : 꽂힌 적을 내 앞으로 끌어와 1.5초간 구속 II를 건다.").color(NamedTextColor.GREEN));
                 lore.add(Component.text("W를 누른 채 : 꽂힌 적 / 블록으로 내가 돌진한다.").color(NamedTextColor.GREEN));
                 lore.add(Component.text("S를 누른 채 : 꽂힌 적을 나를 향해 강하게 잡아챈다.").color(NamedTextColor.GREEN));
+                break;
+            case "Q":
+                requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfQ.get((int) level)) : Component.text("Require EXP : MAX");
+                lore.add(requireXp.color(NamedTextColor.AQUA));
+
+                lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+                lore.add(Component.text("타입 : 제어").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("시스템 : -").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("대상 : 적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("------------").color(NamedTextColor.WHITE));
+                lore.add(Component.text("갈고리로 전방 140° 부채꼴(반경 4.5)의 발밑을 낮게 쓸어 다리를 건다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("걸린 대상은 피해 3을 받고, 이동이 멈추며 1.5초간 구속 V에 걸린다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("빼앗은 대상들의 이동 속도만큼 3초간 흡수 보호막을 얻는다. (최대 12)").color(NamedTextColor.GREEN));
                 break;
             case "F":
                 requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfF.get((int) level)) : Component.text("Require EXP : MAX");

@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Glacier.coreSystem;
+package org.core.coreSystem.cores.PRO.Glacier.coreSystem;
 
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
@@ -23,9 +23,9 @@ import org.core.main.coreConfig;
 import org.core.coreSystem.absCoreSystem.ConfigWrapper;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.absCoreSystem.absCore;
-import org.core.coreSystem.cores.VOL1.Glacier.Skill.F;
-import org.core.coreSystem.cores.VOL1.Glacier.Skill.Q;
-import org.core.coreSystem.cores.VOL1.Glacier.Skill.R;
+import org.core.coreSystem.cores.PRO.Glacier.Skill.F;
+import org.core.coreSystem.cores.PRO.Glacier.Skill.Q;
+import org.core.coreSystem.cores.PRO.Glacier.Skill.R;
 
 import java.util.HashSet;
 import java.util.Set;

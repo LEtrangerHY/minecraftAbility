@@ -1,16 +1,17 @@
 package org.core.coreSystem.cores.VOL6.Carpenter.Skill;
 
-import org.bukkit.FluidCollisionMode;
-import org.bukkit.Input;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.block.data.BlockData;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
@@ -18,26 +19,22 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.VOL6.Carpenter.Passive.basicAttack;
 import org.core.coreSystem.cores.VOL6.Carpenter.coreSystem.Carpenter;
 import org.core.effect.damageSystem.ForceDamage;
-import org.core.effect.buff.Invulnerable;
 import org.core.effect.effectPlugin.swingEchoGuard;
-import org.core.models.coresObj.carpHookModel;
 
+import java.util.HashSet;
 import java.util.UUID;
 
 public class Q implements SkillBase {
 
-    private static final BlockData CHAIN = Material.IRON_CHAIN.createBlockData();
-
-    private static final int GRAB = 0;
-    private static final int DASH = 1;
-    private static final int YANK = 2;
+    private static final Particle.DustOptions STEEL = new Particle.DustOptions(Color.fromRGB(214, 218, 224), 0.7f);
+    private static final Particle.DustOptions SHADE = new Particle.DustOptions(Color.fromRGB(112, 118, 126), 0.55f);
 
     private final Carpenter config;
     private final JavaPlugin plugin;
@@ -53,254 +50,145 @@ public class Q implements SkillBase {
 
     @Override
     public void Trigger(Player player) {
-        UUID uuid = player.getUniqueId();
-        if (config.q_using.getOrDefault(uuid, false)) return;
-
-        Input input = player.getCurrentInput();
-        int mode = GRAB;
-        if (input.isForward() && !input.isBackward()) mode = DASH;
-        if (input.isBackward() && !input.isForward()) mode = YANK;
-
-        config.q_using.put(uuid, true);
-        swingEchoGuard.swingMainHand(player);
-        new Invulnerable(player, (long) Math.ceil(config.q_Range / config.q_Speed + 1) * 50L).applyEffect(player);
-
         World world = player.getWorld();
-        world.playSound(player.getLocation(), Sound.ENTITY_FISHING_BOBBER_THROW, 1.0f, 0.6f);
-        world.playSound(player.getLocation(), Sound.BLOCK_CHAIN_PLACE, 0.8f, 1.2f);
-
-        throwHook(player, mode);
-    }
-
-    private Location hand(Player player) {
-        Location eye = player.getEyeLocation();
-        Vector dir = eye.getDirection();
-        Vector right = new Vector(-dir.getZ(), 0, dir.getX());
-        if (right.lengthSquared() > 1e-6) right.normalize().multiply(0.3);
-        return eye.add(0, -0.35, 0).add(right);
-    }
-
-    private void throwHook(Player player, int mode) {
         UUID uuid = player.getUniqueId();
-        World world = player.getWorld();
-        Vector dir = player.getEyeLocation().getDirection().normalize();
+        Location feet = player.getLocation();
 
-        carpHookModel model = new carpHookModel(world, player, hand(player));
+        double yaw = Math.toRadians(feet.getYaw());
+        Vector forward = new Vector(-Math.sin(yaw), 0, Math.cos(yaw)).normalize();
+        Vector right = new Vector(-forward.getZ(), 0, forward.getX());
 
-        new BukkitRunnable() {
-            Location tip = hand(player);
-            double travelled = 0;
-            boolean returning = false;
-
-            @Override
-            public void run() {
-                if (!active(player, world)) {
-                    finish(uuid, model);
-                    cancel();
-                    return;
-                }
-
-                if (returning) {
-                    Vector back = hand(player).toVector().subtract(tip.toVector());
-                    if (back.length() <= config.q_Speed * 1.5) {
-                        finish(uuid, model);
-                        cancel();
-                        return;
-                    }
-                    tip = tip.add(back.normalize().multiply(config.q_Speed * 1.5));
-                    model.move(tip, dir);
-                    return;
-                }
-
-                double step = Math.min(config.q_Speed, config.q_Range - travelled);
-                RayTraceResult block = world.rayTraceBlocks(tip, dir, step, FluidCollisionMode.NEVER, true);
-                double blockDistance = block != null ? block.getHitPosition().distance(tip.toVector()) : step;
-                RayTraceResult hit = world.rayTraceEntities(tip, dir, blockDistance, config.q_Hook_Size, e -> attack.isTarget(player, e));
-
-                if (hit != null && hit.getHitEntity() instanceof LivingEntity target) {
-                    model.move(body(target), dir);
-                    latchEntity(player, target, mode, model);
-                    cancel();
-                    return;
-                }
-
-                if (block != null) {
-                    Location at = block.getHitPosition().toLocation(world);
-                    model.move(at, dir);
-                    latchBlock(player, at, block, mode, model);
-                    cancel();
-                    return;
-                }
-
-                tip = tip.add(dir.clone().multiply(step));
-                travelled += step;
-                model.move(tip, dir);
-
-                if (travelled >= config.q_Range - 1e-6) {
-                    world.playSound(player.getLocation(), Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 0.8f, 1.2f);
-                    returning = true;
-                }
-            }
-        }.runTaskTimer(plugin, 0L, 1L);
-    }
-
-    private void latchEntity(Player player, LivingEntity target, int mode, carpHookModel model) {
-        UUID uuid = player.getUniqueId();
-        World world = player.getWorld();
+        Location pivot = feet.clone().add(0, 0.25, 0);
+        double half = Math.toRadians(config.q_Angle / 2.0);
+        double radius = config.q_Radius;
 
         double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double damage = config.q_Skill_damage * (1 + amp);
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
                 .withCausingEntity(player)
                 .withDirectEntity(player)
                 .build();
 
-        config.q_damaging.put(uuid, true);
-        new ForceDamage(target, config.q_Skill_damage * (1 + amp), source, true).applyEffect(player);
-        config.q_damaging.remove(uuid);
+        HashSet<Entity> damaged = new HashSet<>();
+        config.q_damaged.put(uuid, damaged);
 
-        Location at = body(target);
-        world.spawnParticle(Particle.BLOCK, at, 8, 0.15, 0.2, 0.15, 0.1, CHAIN);
-        world.spawnParticle(Particle.CRIT, at, 6, 0.15, 0.2, 0.15, 0.2);
-        world.playSound(at, Sound.ITEM_TRIDENT_HIT, 1.0f, 1.1f);
-        world.playSound(at, Sound.BLOCK_CHAIN_HIT, 1.0f, 0.8f);
-
-        if (mode == YANK) {
-            Vector fling = player.getLocation().toVector().subtract(target.getLocation().toVector());
-            if (fling.lengthSquared() > 1e-6) fling.normalize().multiply(config.q_Yank_Power).setY(0.35);
-            target.setVelocity(fling);
-            new Invulnerable(player, config.q_Yank_Guard).applyEffect(player);
-            world.playSound(at, Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 1.0f, 0.6f);
-            follow(player, target, model, 6);
-            return;
-        }
-
-        new Invulnerable(player, config.q_Reel_Ticks * 50L).applyEffect(player);
+        swingEchoGuard.swingMainHand(player);
+        world.playSound(feet, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.9f, 0.55f);
+        world.playSound(feet, Sound.BLOCK_CHAIN_HIT, 0.9f, 1.1f);
 
         new BukkitRunnable() {
             int tick = 0;
+            double angle = half;
+            double shield = 0;
 
             @Override
             public void run() {
-                if (!active(player, world) || !target.isValid() || target.isDead()
-                        || target.getWorld() != world || tick >= config.q_Reel_Ticks) {
-                    end();
+                if (!player.isOnline() || player.isDead()) {
+                    finish();
                     return;
                 }
 
-                model.move(body(target), body(target).toVector().subtract(player.getEyeLocation().toVector()));
-
-                if (mode == DASH) {
-                    Vector gap = target.getLocation().add(0, target.getHeight() * 0.5, 0).toVector()
-                            .subtract(player.getLocation().add(0, player.getHeight() * 0.5, 0).toVector());
-                    player.setFallDistance(0);
-                    if (gap.length() <= config.q_Arrive_Distance) {
-                        player.setVelocity(gap.normalize().multiply(0.2));
-                        end();
-                        return;
-                    }
-                    player.setVelocity(gap.normalize().multiply(config.q_Dash_Speed));
-                } else {
-                    Vector facing = player.getLocation().getDirection().setY(0);
-                    if (facing.lengthSquared() < 1e-6) facing = new Vector(0, 0, 1);
-                    Location hold = player.getLocation().add(facing.normalize().multiply(config.q_Hold_Distance));
-                    Vector gap = hold.toVector().subtract(target.getLocation().toVector());
-                    if (gap.length() <= 0.8) {
-                        target.setVelocity(new Vector(0, Math.min(target.getVelocity().getY(), 0), 0));
-                        end();
-                        return;
-                    }
-                    target.setVelocity(gap.normalize().multiply(Math.min(config.q_Pull_Speed, gap.length() * 0.6)).setY(Math.max(-0.2, Math.min(0.4, gap.getY() * 0.3))));
-                }
                 tick++;
+                double next = half - 2 * half * tick / config.q_Sweep_Ticks;
+                sweep(world, pivot, forward, right, angle, next, radius, tick >= config.q_Sweep_Ticks);
+
+                for (Entity entity : world.getNearbyEntities(pivot, radius + 1.0, config.q_Height + 1.0, radius + 1.0)) {
+                    if (damaged.contains(entity) || !attack.isTarget(player, entity)) continue;
+                    LivingEntity target = (LivingEntity) entity;
+                    if (!crossed(target, pivot, forward, right, radius, angle, next)) continue;
+
+                    damaged.add(target);
+                    shield += trip(player, target, damage, source);
+                }
+
+                angle = next;
+                if (tick >= config.q_Sweep_Ticks) finish();
             }
 
-            private void end() {
-                if (player.isOnline() && !player.isDead()) new Invulnerable(player, config.q_Grace).applyEffect(player);
-                if (mode == GRAB && target.isValid() && !target.isDead()) {
-                    target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, config.q_Slow_Ticks, config.q_Slow_Level, false, true, true));
-                }
-                world.playSound(player.getLocation(), Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 0.8f, 1.0f);
-                finish(uuid, model);
+            private void finish() {
+                if (config.q_damaged.get(uuid) == damaged) config.q_damaged.remove(uuid);
+                if (shield > 0 && player.isOnline() && !player.isDead()) guard(player, shield);
                 cancel();
             }
-        }.runTaskTimer(plugin, 1L, 1L);
+        }.runTaskTimer(plugin, 0L, 1L);
     }
 
-    private void latchBlock(Player player, Location at, RayTraceResult block, int mode, carpHookModel model) {
-        UUID uuid = player.getUniqueId();
+    private boolean crossed(LivingEntity target, Location pivot, Vector forward, Vector right, double radius, double from, double to) {
+        double rise = target.getLocation().getY() - pivot.getY();
+        if (rise < -1.2 || rise > config.q_Height) return false;
+
+        BoundingBox box = target.getBoundingBox();
+        Vector flat = box.getCenter().subtract(pivot.toVector()).setY(0);
+        double halfWidth = box.getWidthX() / 2.0;
+        double distance = flat.length();
+        if (distance > radius + halfWidth) return false;
+        if (distance <= halfWidth + 0.3) return true;
+
+        double at = Math.atan2(flat.dot(right), flat.dot(forward));
+        double allowance = Math.asin(Math.min(1.0, halfWidth / distance));
+        return at - allowance <= from && at + allowance >= to;
+    }
+
+    private void guard(Player player, double shield) {
+        double amount = Math.min(config.q_Shield_Max, shield);
+        int amplifier = Math.max(0, (int) Math.ceil(amount / 4.0) - 1);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.ABSORPTION, config.q_Shield_Ticks, amplifier, false, false, true));
+        player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(), amount));
+
         World world = player.getWorld();
+        world.spawnParticle(Particle.DUST, player.getLocation().add(0, 1.0, 0), 14, 0.35, 0.5, 0.35, 0, STEEL);
+        world.playSound(player.getLocation(), Sound.ITEM_ARMOR_EQUIP_CHAIN, 0.9f, 1.2f);
+    }
 
-        if (block.getHitBlock() != null) {
-            world.spawnParticle(Particle.BLOCK, at, 10, 0.15, 0.15, 0.15, 0.1, block.getHitBlock().getBlockData());
+    private double trip(Player player, LivingEntity target, double damage, DamageSource source) {
+        AttributeInstance speed = target.getAttribute(Attribute.MOVEMENT_SPEED);
+        double stolen = speed != null ? speed.getValue() * Math.min(1.0, 0.15 * (config.q_Slow_Level + 1)) : 0;
+
+        config.q_damaging.put(player.getUniqueId(), true);
+        new ForceDamage(target, damage, source, true).applyEffect(player);
+        config.q_damaging.remove(player.getUniqueId());
+
+        target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, config.q_Slow_Ticks, config.q_Slow_Level, false, true, true));
+        Vector velocity = target.getVelocity();
+        target.setVelocity(new Vector(0, Math.min(velocity.getY(), 0), 0));
+
+        World world = target.getWorld();
+        Location foot = target.getLocation().add(0, 0.15, 0);
+        Material ground = target.getLocation().clone().subtract(0, 0.1, 0).getBlock().getType();
+        if (ground.isSolid()) {
+            world.spawnParticle(Particle.BLOCK, foot, 12, 0.25, 0.05, 0.25, 0.1, ground.createBlockData());
         }
-        world.playSound(at, Sound.ITEM_TRIDENT_HIT_GROUND, 1.0f, 1.0f);
+        world.spawnParticle(Particle.CRIT, foot, 6, 0.2, 0.1, 0.2, 0.2);
+        world.spawnParticle(Particle.DUST, foot, 6, 0.2, 0.05, 0.2, 0, STEEL);
+        world.playSound(foot, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.8f, 0.7f);
+        world.playSound(foot, Sound.BLOCK_CHAIN_FALL, 0.8f, 1.3f);
+        return stolen * config.q_Shield_Rate;
+    }
 
-        if (mode != DASH) {
-            world.playSound(at, Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 0.8f, 1.4f);
-            plugin.getServer().getScheduler().runTaskLater(plugin, () -> finish(uuid, model), 4L);
-            return;
+    private Location point(Location pivot, Vector forward, Vector right, double angle, double length) {
+        return pivot.clone().add(forward.clone().multiply(Math.cos(angle) * length)).add(right.clone().multiply(Math.sin(angle) * length));
+    }
+
+    private void sweep(World world, Location pivot, Vector forward, Vector right, double from, double to, double radius, boolean last) {
+        int steps = Math.max(2, (int) Math.ceil(Math.abs(from - to) * radius / 0.15));
+        for (int i = 0; i <= steps; i++) {
+            double a = from + (to - from) * i / steps;
+            world.spawnParticle(Particle.DUST, point(pivot, forward, right, a, radius), 1, 0, 0, 0, 0, STEEL);
+            if (i % 3 == 0) {
+                world.spawnParticle(Particle.DUST, point(pivot, forward, right, a, radius - 0.18), 1, 0, 0, 0, 0, SHADE);
+            }
         }
+        if (!last) return;
 
-        new Invulnerable(player, config.q_Reel_Ticks * 50L).applyEffect(player);
-
-        new BukkitRunnable() {
-            int tick = 0;
-
-            @Override
-            public void run() {
-                if (!active(player, world) || tick >= config.q_Reel_Ticks) {
-                    finish(uuid, model);
-                    cancel();
-                    return;
-                }
-
-                Vector gap = at.toVector().subtract(player.getLocation().add(0, player.getHeight() * 0.5, 0).toVector());
-                player.setFallDistance(0);
-                if (gap.length() <= config.q_Arrive_Distance) {
-                    player.setVelocity(gap.normalize().multiply(0.2));
-                    new Invulnerable(player, config.q_Grace).applyEffect(player);
-                    world.playSound(player.getLocation(), Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 0.8f, 1.0f);
-                    finish(uuid, model);
-                    cancel();
-                    return;
-                }
-                player.setVelocity(gap.normalize().multiply(config.q_Dash_Speed));
-                tick++;
-            }
-        }.runTaskTimer(plugin, 1L, 1L);
-    }
-
-    private void follow(Player player, LivingEntity target, carpHookModel model, int ticks) {
-        UUID uuid = player.getUniqueId();
-        World world = player.getWorld();
-
-        new BukkitRunnable() {
-            int tick = 0;
-
-            @Override
-            public void run() {
-                if (!active(player, world) || tick >= ticks || !target.isValid() || target.getWorld() != world) {
-                    finish(uuid, model);
-                    cancel();
-                    return;
-                }
-                model.move(body(target), body(target).toVector().subtract(player.getEyeLocation().toVector()));
-                tick++;
-            }
-        }.runTaskTimer(plugin, 1L, 1L);
-    }
-
-    private boolean active(Player player, World world) {
-        return player.isOnline() && !player.isDead() && player.getWorld() == world
-                && config.q_using.getOrDefault(player.getUniqueId(), false);
-    }
-
-    private Location body(LivingEntity target) {
-        return target.getLocation().add(0, target.getHeight() * 0.6, 0);
-    }
-
-    private void finish(UUID uuid, carpHookModel model) {
-        model.remove();
-        config.q_using.remove(uuid);
+        Vector tangent = forward.clone().multiply(-Math.sin(to)).add(right.clone().multiply(Math.cos(to))).normalize();
+        Vector inward = forward.clone().multiply(-Math.cos(to)).add(right.clone().multiply(-Math.sin(to))).normalize();
+        Location tip = point(pivot, forward, right, to, radius);
+        for (int i = 1; i <= 6; i++) {
+            double c = Math.PI * i / 6;
+            Location curl = tip.clone()
+                    .add(tangent.clone().multiply(-Math.sin(c) * 0.28))
+                    .add(inward.clone().multiply((1 - Math.cos(c)) * 0.28));
+            world.spawnParticle(Particle.DUST, curl, 1, 0, 0, 0, 0, i == 6 ? SHADE : STEEL);
+        }
     }
 }

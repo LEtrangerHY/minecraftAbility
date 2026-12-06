@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Glacier.Skill;
+package org.core.coreSystem.cores.PRO.Glacier.Skill;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -16,7 +16,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL1.Glacier.coreSystem.Glacier;
+import org.core.coreSystem.cores.PRO.Glacier.coreSystem.Glacier;
 
 import java.time.Duration;
 import java.util.Set;

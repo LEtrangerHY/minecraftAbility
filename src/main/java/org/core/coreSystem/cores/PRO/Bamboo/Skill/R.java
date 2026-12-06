@@ -1,4 +1,4 @@
-package org.core.coreSystem.cores.VOL1.Bamboo.Skill;
+package org.core.coreSystem.cores.PRO.Bamboo.Skill;
 
 import org.core.models.coresObj.bambSpearModel;
 import net.kyori.adventure.text.Component;
@@ -19,7 +19,7 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
-import org.core.coreSystem.cores.VOL1.Bamboo.coreSystem.Bamboo;
+import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.Bamboo;
 import org.core.effect.damageSystem.ForceDamage;
 
 import java.time.Duration;
