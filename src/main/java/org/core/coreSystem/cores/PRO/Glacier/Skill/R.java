@@ -6,19 +6,28 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 import org.core.cool.Cool;
 import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.PRO.Glacier.coreSystem.Glacier;
+import org.core.effect.damageSystem.ForceDamage;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class R implements SkillBase {
@@ -72,7 +81,7 @@ public class R implements SkillBase {
                             config.entityCollision.put(player.getUniqueId(), true);
                             config.Rcollision.put(player.getUniqueId(), true);
 
-                            cool.updateCooldown(player, "R", 36000L);
+                            cool.updateCooldown(player, "R", config.r_Hit_Cool);
 
                             freeze(player, target.getLocation());
                             return;
@@ -135,6 +144,9 @@ public class R implements SkillBase {
         Biome biome = world.getBiome(center);
         Material iceType = COLD_BIOMES.contains(biome) ? Material.BLUE_ICE : Material.FROSTED_ICE;
 
+        List<Block> placed = new ArrayList<>();
+        boolean encase = config.entityCollision.getOrDefault(player.getUniqueId(), true);
+
         for (int x = -radius; x <= radius; x++) {
             for (int y = -radius; y <= radius; y++) {
                 for (int z = -radius; z <= radius; z++) {
@@ -142,14 +154,8 @@ public class R implements SkillBase {
                     if (x * x + y * y + z * z > radiusSquared) continue;
 
                     Block block = world.getBlockAt(cx + x, cy + y, cz + z);
-                    if (block.getType() == Material.WATER) {
-                        block.setType(iceType);
-                    }
-
-                    if(config.entityCollision.getOrDefault(player.getUniqueId(), true)){
-                        if (block.getType() == Material.AIR || block.isPassable()) {
-                            block.setType(iceType);
-                        }
+                    if (block.getType() == Material.WATER || (encase && (block.getType() == Material.AIR || block.isPassable()))) {
+                        seal(block, iceType, placed);
                     }
                 }
             }
@@ -157,8 +163,81 @@ public class R implements SkillBase {
 
         config.entityCollision.remove(player.getUniqueId());
 
+        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        shatter(player, placed, iceType, amp);
+
         world.playSound(center, Sound.BLOCK_GLASS_BREAK, 1.0f, 1.1f);
         world.playSound(center, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1.0f, 1.1f);
         world.spawnParticle(Particle.SNOWFLAKE, center, 80, 1.5, 1.5, 1.5, 0.1);
+    }
+
+    public void seal(Block block, Material ice, List<Block> placed) {
+        if (config.ice_Origin.containsKey(block)) return;
+
+        config.ice_Origin.put(block, block.getBlockData());
+        block.setType(ice, false);
+        placed.add(block);
+    }
+
+    public void shatter(Player player, List<Block> placed, Material ice, double amp) {
+        if (placed.isEmpty()) return;
+
+        boolean blue = ice == Material.BLUE_ICE;
+        long ticks = blue ? config.ice_Blue_Ticks : config.ice_Frost_Ticks;
+        double damage = (blue ? config.ice_Blue_Damage : config.ice_Frost_Damage) * (1 + amp);
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            World world = placed.getFirst().getWorld();
+            List<BoundingBox> boxes = new ArrayList<>();
+            BoundingBox area = null;
+
+            for (Block block : placed) {
+                if (block.getType() != ice || !config.ice_Origin.containsKey(block)) continue;
+
+                BoundingBox box = BoundingBox.of(block);
+                boxes.add(box);
+                area = area == null ? box.clone() : area.union(box);
+            }
+
+            Set<LivingEntity> trapped = new HashSet<>();
+            if (area != null) {
+                for (Entity entity : world.getNearbyEntities(area)) {
+                    if (!(entity instanceof LivingEntity target) || target.equals(player) || target.isDead()) continue;
+
+                    BoundingBox body = target.getBoundingBox();
+                    for (BoundingBox box : boxes) {
+                        if (box.overlaps(body)) {
+                            trapped.add(target);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            BlockData shard = ice.createBlockData();
+            for (Block block : placed) {
+                BlockData origin = config.ice_Origin.remove(block);
+                if (origin == null || block.getType() != ice) continue;
+
+                block.setBlockData(origin, false);
+                world.spawnParticle(Particle.BLOCK, block.getLocation().add(0.5, 0.5, 0.5), 4, 0.3, 0.3, 0.3, 0, shard);
+            }
+
+            if (area == null) return;
+
+            Location center = area.getCenter().toLocation(world);
+            world.playSound(center, Sound.BLOCK_GLASS_BREAK, 1.2f, 0.8f);
+            world.playSound(center, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1.0f, 0.7f);
+
+            DamageSource source = DamageSource.builder(DamageType.MAGIC)
+                    .withCausingEntity(player)
+                    .withDirectEntity(player)
+                    .build();
+
+            for (LivingEntity target : trapped) {
+                world.spawnParticle(Particle.SNOWFLAKE, target.getLocation().add(0, target.getHeight() / 2, 0), 20, 0.3, 0.5, 0.3, 0.05);
+                new ForceDamage(target, damage, source, true).applyEffect(player);
+            }
+        }, ticks);
     }
 }

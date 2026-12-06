@@ -11,6 +11,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
@@ -19,7 +20,9 @@ import org.core.coreSystem.absCoreSystem.SkillBase;
 import org.core.coreSystem.cores.PRO.Glacier.coreSystem.Glacier;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class F implements SkillBase {
@@ -27,11 +30,13 @@ public class F implements SkillBase {
     private final Glacier config;
     private final JavaPlugin plugin;
     private final Cool cool;
+    private final R rSkill;
 
-    public F(Glacier config, JavaPlugin plugin, Cool cool) {
+    public F(Glacier config, JavaPlugin plugin, Cool cool, R rSkill) {
         this.config = config;
         this.plugin = plugin;
         this.cool = cool;
+        this.rSkill = rSkill;
     }
 
     @Override
@@ -168,9 +173,13 @@ public class F implements SkillBase {
             }
         }
 
+        List<Block> placed = new ArrayList<>();
         for (Block block : blocksToFreeze) {
-            block.setType(Material.BLUE_ICE, false);
+            rSkill.seal(block, Material.BLUE_ICE, placed);
         }
+
+        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        rSkill.shatter(player, placed, Material.BLUE_ICE, amp);
 
         world.playSound(center, Sound.BLOCK_GLASS_BREAK, 1.0f, 1.1f);
         world.playSound(center, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1.0f, 1.1f);

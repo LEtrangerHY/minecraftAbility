@@ -1,5 +1,7 @@
 package org.core.coreSystem.cores.PRO.Glacier.coreSystem;
 
+import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -23,13 +25,23 @@ public class Glacier {
     public HashMap<UUID, Boolean> Rcollision = new HashMap<>();
     public HashMap<UUID, Boolean> entityCollision = new HashMap<>();
     public long r_Skill_Cool = 600;
+    public long r_Hit_Cool = 24000;
+    public double r_Skill_amp = 0.2;
 
     //Q
     public long q_Skill_Cool = 10000;
 
     //F
-    public long f_Skill_Cool = 100000;
+    public long f_Skill_Cool = 33000;
+    public double f_Skill_amp = 0.2;
     public HashMap<UUID, Boolean> F_collision = new HashMap<>();
+
+    //ice
+    public HashMap<Block, BlockData> ice_Origin = new HashMap<>();
+    public long ice_Frost_Ticks = 60;
+    public double ice_Frost_Damage = 4;
+    public long ice_Blue_Ticks = 80;
+    public double ice_Blue_Damage = 6;
 
     public void variableReset(Player player){
 

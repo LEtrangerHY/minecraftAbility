@@ -108,7 +108,8 @@ public class glaInventory extends absInventory {
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
                 lore.add(Component.text("전방으로 푸른 얼음 결정을 투사한다.").color(NamedTextColor.GREEN));
                 lore.add(Component.text("피격-수면 : 수면 일부를 냉각시킨다.").color(NamedTextColor.GREEN));
-                lore.add(Component.text("피격-적 오브젝트 : 적 오브젝트를 냉각시킨다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("피격-적 오브젝트 : 적 오브젝트를 냉각시키고, 쿨타임이 24초로 늘어난다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("얼음은 3초 뒤(푸른 얼음은 4초 뒤) 깨지며, 얼음에 갇혀 있던 대상에게 마법 피해 4(푸른 얼음은 6)를 가한다.").color(NamedTextColor.GREEN));
                 break;
             case "Q":
                 requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfQ.get((int) level)) : Component.text("Require EXP : MAX");
@@ -132,6 +133,7 @@ public class glaInventory extends absInventory {
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
                 lore.add(Component.text("바이옴 : 범위 내의 바이옴을 [차가운 평야] 로 변경한다").color(NamedTextColor.GREEN));
                 lore.add(Component.text("적 오브젝트 : 범위 내의 대상을 밀쳐내고 냉각시킨다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("푸른 얼음은 4초 뒤 깨지며, 얼음에 갇혀 있던 대상에게 마법 피해 6을 가한다.").color(NamedTextColor.GREEN));
                 break;
             default:
                 break;

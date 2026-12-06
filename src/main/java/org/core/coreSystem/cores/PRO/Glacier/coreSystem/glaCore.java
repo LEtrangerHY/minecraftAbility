@@ -8,7 +8,10 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockFadeEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -47,9 +50,24 @@ public class glaCore extends absCore {
 
         this.Rskill = new R(config, plugin, cool);
         this.Qskill = new Q(config, plugin, cool);
-        this.Fskill = new F(config, plugin, cool);
+        this.Fskill = new F(config, plugin, cool, Rskill);
 
         plugin.getLogger().info("Glacier downloaded...");
+    }
+
+    @EventHandler
+    public void iceFade(BlockFadeEvent event) {
+        if (config.ice_Origin.containsKey(event.getBlock())) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void iceBreak(BlockBreakEvent event) {
+        BlockData origin = config.ice_Origin.remove(event.getBlock());
+        if (origin == null) return;
+
+        event.setCancelled(true);
+        event.getBlock().setBlockData(origin, false);
+        event.getBlock().getWorld().playSound(event.getBlock().getLocation(), Sound.BLOCK_GLASS_BREAK, 1.0f, 1.0f);
     }
 
     @EventHandler
