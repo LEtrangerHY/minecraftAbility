@@ -19,8 +19,6 @@ public class Pyro {
     public static final List<Long> HEALTH_BONUS = List.of(0L, 1L, 1L);
 
     //passive
-    public HashMap<UUID, Boolean> collision = new HashMap<>();
-
     public LinkedHashMap<UUID, Integer> causalgia = new LinkedHashMap<>();
     public long coolCausalgia = 7000;
     public long burnCoolExtends = 3000;
@@ -29,13 +27,17 @@ public class Pyro {
     //R
     public double r_Skill_amp = 0.2;
     public double r_Skill_Damage = 4;
-    public long r_Skill_Cool = 7000;
+    public long r_Skill_Cool = 12000;
     public long r_Skill_stun = 1700;
 
     //Q
-    public double q_Skill_Damage_Percent = 50;
-    public double q_Skill_Jump = 1.4;
-    public long q_Skill_Cool = 10000;
+    public long q_Skill_Cool = 17000;
+    public long q_Duration = 7000;
+    public double q_Spread = 15;
+    public double q_Burn_Chance = 1.0;
+    public double q_Ball_Speed = 1.9;
+    public long q_Ball_Life = 18;
+    public HashMap<UUID, Long> q_Empower = new HashMap<>();
 
     //F
     public long f_Skill_Cool = 130000;
@@ -45,6 +47,7 @@ public class Pyro {
         R_COOLDOWN.remove(player.getUniqueId());
         Q_COOLDOWN.remove(player.getUniqueId());
         F_COOLDOWN.remove(player.getUniqueId());
+        q_Empower.remove(player.getUniqueId());
 
     }
 }

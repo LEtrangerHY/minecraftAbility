@@ -49,7 +49,7 @@ public class pyroInventory extends absInventory {
         return switch (skill) {
             case "main" -> Component.text("PYRO");
             case "R" -> Component.text("Overheat Dash");
-            case "Q" -> Component.text("Purgatory");
+            case "Q" -> Component.text("Wildfire");
             case "F" -> Component.text("GLOW BURST");
             default -> Component.text("???");
         };
@@ -118,11 +118,12 @@ public class pyroInventory extends absInventory {
                 lore.add(requireXp.color(NamedTextColor.AQUA));
 
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("타입 : 효과").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("타입 : 강화").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("시스템 : -").color(NamedTextColor.LIGHT_PURPLE));
-                lore.add(Component.text("대상 : 적 오브젝트").color(NamedTextColor.LIGHT_PURPLE));
+                lore.add(Component.text("대상 : 플레이어").color(NamedTextColor.LIGHT_PURPLE));
                 lore.add(Component.text("------------").color(NamedTextColor.WHITE));
-                lore.add(Component.text("전체 체력의 절반만큼의 수치를 회복하고, 주위를 불태운다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("7초 동안 일반 공격이 전방 부채꼴로 화염구 3개를 발사한다.").color(NamedTextColor.GREEN));
+                lore.add(Component.text("화염구는 일반 공격과 같은 피해와 폭발을 일으키며, 폭발은 반드시 화상을 입힌다.").color(NamedTextColor.GREEN));
                 break;
             case "F":
                 requireXp = (level < 6) ? Component.text("Require EXP : " + requireExpOfF.get((int) level)) : Component.text("Require EXP : MAX");

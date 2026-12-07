@@ -28,7 +28,7 @@ public class Blaze {
     public double q_Skill_amp = 0.13;
 
     //F
-    public long f_Skill_Cool = 666000;
+    public long f_Skill_Cool = 180000;
     public double f_Skill_amp = 0.2;
 
 

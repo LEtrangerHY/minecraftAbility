@@ -9,8 +9,10 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.SmallFireball;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
@@ -55,7 +57,7 @@ public class pyroCore extends absCore {
         plugin.getLogger().info("Pyro downloaded...");
     }
 
-    public void Burst(Player player, Location burstLoction){
+    public void Burst(Player player, Location burstLoction, double burnChance){
         World world = player.getWorld();
 
         world.playSound(burstLoction, Sound.ENTITY_DRAGON_FIREBALL_EXPLODE, 1, 1);
@@ -70,7 +72,7 @@ public class pyroCore extends absCore {
         for (Entity entity : world.getNearbyEntities(burstLoction, 3, 3, 3)) {
             if (entity instanceof LivingEntity target && entity != player) {
 
-                if (Math.random() < 0.3) {
+                if (Math.random() < burnChance) {
                     Burn burn = new Burn(target, 7000L);
                     burn.applyEffect(player);
                 }
@@ -137,15 +139,72 @@ public class pyroCore extends absCore {
         event.setCancelled(true);
 
         World world = player.getWorld();
-        Location playerLocation = player.getLocation();
-        Vector direction = playerLocation.getDirection().normalize().multiply(1.3);
+        Vector direction = player.getLocation().getDirection().normalize().multiply(1.3);
 
         AttributeInstance attackSpeed = player.getAttribute(Attribute.ATTACK_SPEED);
         if (attackSpeed != null) attackSpeed.setBaseValue(1 / 1.4);
 
         world.playSound(player.getLocation(), Sound.ITEM_FIRECHARGE_USE, 1, 1);
 
-        config.collision.put(player.getUniqueId(), false);
+        if (config.q_Empower.getOrDefault(player.getUniqueId(), 0L) > System.currentTimeMillis()) {
+            world.playSound(player.getLocation(), Sound.ENTITY_BLAZE_SHOOT, 1, 1);
+            for (double angle : new double[]{-config.q_Spread, 0, config.q_Spread}) {
+                shootFireball(player, direction.clone().rotateAroundY(Math.toRadians(angle)));
+            }
+        } else {
+            launch(player, direction);
+        }
+    }
+
+    private void shootFireball(Player player, Vector direction) {
+        Vector dir = direction.clone().normalize();
+        Location spawn = player.getEyeLocation().add(dir.clone().multiply(0.8));
+
+        SmallFireball ball = player.getWorld().spawn(spawn, SmallFireball.class, fireball -> {
+            fireball.setShooter(player);
+            fireball.setIsIncendiary(false);
+            fireball.setYield(0);
+            fireball.setVelocity(dir.clone().multiply(config.q_Ball_Speed));
+            fireball.setAcceleration(dir.clone().multiply(config.q_Ball_Speed * 0.05));
+            fireball.getPersistentDataContainer().set(new NamespacedKey(plugin, "pyro_wildfire"), PersistentDataType.BYTE, (byte) 1);
+        });
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (ball.isValid()) {
+                ball.getWorld().spawnParticle(Particle.SMOKE, ball.getLocation(), 6, 0.1, 0.1, 0.1, 0.02);
+                ball.remove();
+            }
+        }, config.q_Ball_Life);
+    }
+
+    @EventHandler
+    public void onWildfireHit(ProjectileHitEvent event) {
+        if (!(event.getEntity() instanceof SmallFireball ball)) return;
+        if (!ball.getPersistentDataContainer().has(new NamespacedKey(plugin, "pyro_wildfire"))) return;
+        if (!(ball.getShooter() instanceof Player player)) return;
+
+        event.setCancelled(true);
+
+        Entity hit = event.getHitEntity();
+        if (player.equals(hit)) return;
+
+        Location burstLocation = ball.getLocation();
+
+        if (hit instanceof LivingEntity target) {
+            DamageSource source = DamageSource.builder(DamageType.MAGIC)
+                    .withCausingEntity(player)
+                    .withDirectEntity(player)
+                    .build();
+            new ForceDamage(target, 5.0, source, false).applyEffect(player);
+        }
+
+        Burst(player, burstLocation, config.q_Burn_Chance);
+        ball.remove();
+    }
+
+    private void launch(Player player, Vector direction) {
+        World world = player.getWorld();
+        Location playerLocation = player.getLocation();
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)
                 .withCausingEntity(player)
@@ -154,6 +213,7 @@ public class pyroCore extends absCore {
 
         new BukkitRunnable() {
             int ticks = 0;
+            boolean hit = false;
 
             Vector axis = direction.clone().normalize();
             Vector p1 = new Vector(-axis.getZ(), 0, axis.getX());
@@ -168,8 +228,7 @@ public class pyroCore extends absCore {
                     p1.normalize();
                 }
 
-                if (ticks >= 17 || config.collision.getOrDefault(player.getUniqueId(), true)) {
-                    config.collision.remove(player.getUniqueId());
+                if (ticks >= 17 || hit) {
                     this.cancel();
                     return;
                 }
@@ -216,18 +275,20 @@ public class pyroCore extends absCore {
                 }
 
                 if(!block.isPassable()){
-                    Burst(player, currentLocation);
-                    config.collision.put(player.getUniqueId(), true);
+                    Burst(player, currentLocation, 0.3);
+                    hit = true;
                 }
 
-                for (Entity entity : world.getNearbyEntities(currentLocation, 0.7, 0.7, 0.7)) {
-                    if (entity instanceof LivingEntity target && entity != player) {
+                if (!hit) {
+                    for (Entity entity : world.getNearbyEntities(currentLocation, 0.7, 0.7, 0.7)) {
+                        if (entity instanceof LivingEntity target && entity != player) {
 
-                        ForceDamage forceDamage = new ForceDamage(target, 5.0, source, false);
-                        forceDamage.applyEffect(player);
-                        Burst(player, currentLocation);
-                        config.collision.put(player.getUniqueId(), true);
-                        break;
+                            ForceDamage forceDamage = new ForceDamage(target, 5.0, source, false);
+                            forceDamage.applyEffect(player);
+                            Burst(player, currentLocation, 0.3);
+                            hit = true;
+                            break;
+                        }
                     }
                 }
 

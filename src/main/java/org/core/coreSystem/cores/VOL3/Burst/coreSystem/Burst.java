@@ -37,7 +37,7 @@ public class Burst {
     public double f_Skill_Jump = 1.6;
     public double f_Skill_dash = 1.8;
     public double f_Skill_Damage = 4;
-    public long f_Skill_Cool = 66000;
+    public long f_Skill_Cool = 40000;
 
 
     public void variableReset(Player player){
