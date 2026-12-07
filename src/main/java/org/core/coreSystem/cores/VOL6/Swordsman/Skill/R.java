@@ -92,7 +92,7 @@ public class R implements SkillBase {
         HashSet<Entity> damagedSet = new HashSet<>();
         config.r_damaged.put(uuid, damagedSet);
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
+        double amp = Swordsman.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
@@ -139,7 +139,7 @@ public class R implements SkillBase {
         HashSet<Entity> damagedSet = new HashSet<>();
         config.r_damaged.put(uuid, damagedSet);
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
+        double amp = Swordsman.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
@@ -197,7 +197,7 @@ public class R implements SkillBase {
 
             boolean isFirst = (count < 1);
             double additional_damage = (isFirst) ? config.r_Skill_add_damage : config.r_Skill_add_damage / 3;
-            double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
+            double amp = Swordsman.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
             double finalDamage = additional_damage * (1 + amp);
 
             DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

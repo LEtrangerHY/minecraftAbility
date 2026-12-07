@@ -16,6 +16,7 @@ public class Knight {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(77L, 177L, 377L, 677L, 999L, 1444L, 2666L, 3444L, 4666L, 5467L);
     public static final List<Long> HEALTH_BONUS = List.of(1L, 1L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.14, 0.2);
 
     //passive
     public HashMap<UUID, Boolean> collision = new HashMap<>();
@@ -39,7 +40,6 @@ public class Knight {
     public double blade_Throw_Ratio = 2.0 / 3;
 
     //R
-    public double r_Skill_amp = 0.2;
     public double r_Throw_Speed = 2.8;
     public double r_Throw_Range = 24.0;
     public double r_Reuse_Radius = 7.0;
@@ -58,7 +58,6 @@ public class Knight {
     public long r_Skill_Cool = 400;
 
     //Q
-    public double q_Skill_amp = 0.14;
     public long q_Parry_Duration = 3000;
     public double q_Parry_Slow = 0.7;
     public long q_Reuse_Delay = 250;
@@ -79,7 +78,6 @@ public class Knight {
     public long q_Skill_Cool = 3000;
 
     //F
-    public double f_Skill_amp = 0.2;
     public double f_Damage_Divide = 3.0;
     public double f_Pull_Divide = 6.0;
     public long f_Pull_Duration = 500;

@@ -42,7 +42,7 @@ public class F implements SkillBase {
     public void Trigger(Player player) {
         World world = player.getWorld();
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+        double amp = Rose.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

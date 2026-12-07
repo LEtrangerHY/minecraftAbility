@@ -36,7 +36,7 @@ public class Q implements SkillBase {
 
         Location playerLoc = player.getLocation().clone();
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Burst.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_Damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)
@@ -76,7 +76,7 @@ public class Q implements SkillBase {
 
         Location playerLoc = player.getLocation().clone();
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Burst.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_Damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)
@@ -108,7 +108,7 @@ public class Q implements SkillBase {
     public void detect(Player player){
         World world = player.getWorld();
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Burst.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_Damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)

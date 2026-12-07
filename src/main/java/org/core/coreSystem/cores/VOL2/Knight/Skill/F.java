@@ -91,7 +91,7 @@ public class F implements SkillBase {
         finish(uuid);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
-        double amp = 1 + config.f_Skill_amp * level;
+        double amp = 1 + Knight.SKILL_AMP.get(2) * level;
 
         long windup = Math.max(1L, config.f_Windup / 50L);
         long swing = Math.max(1L, config.f_Swing / 50L);

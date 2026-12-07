@@ -168,7 +168,7 @@ public class R implements SkillBase {
                     world.spawnParticle(Particle.LAVA, pLoc, 3, 0.3, 0.2, 0.3, 0);
                 }
 
-                double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+                double amp = Pyro.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
                 double damage = config.r_Skill_Damage * (1 + amp);
 
                 DamageSource source = DamageSource.builder(DamageType.MAGIC)

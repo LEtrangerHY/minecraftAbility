@@ -158,7 +158,7 @@ public class darmesCore extends absCore {
 
         long fLevel = player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
 
-        double fAmp = config.f_Skill_amp * fLevel;
+        double fAmp = Darmes.SKILL_AMP.get(2) * fLevel;
 
         double damage = 2.0 * (1 + fAmp);
 
@@ -216,7 +216,7 @@ public class darmesCore extends absCore {
         double radius = 3.3;
 
         long qLevel = player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
-        double amp = config.q_Skill_amp * qLevel;
+        double amp = Darmes.SKILL_AMP.get(1) * qLevel;
 
         double finalDamage = baseDamage * (1 + amp);
 

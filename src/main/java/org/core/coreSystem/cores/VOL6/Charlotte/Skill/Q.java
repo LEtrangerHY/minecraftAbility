@@ -257,7 +257,7 @@ public class Q implements SkillBase {
         world.spawnParticle(Particle.ENCHANTED_HIT, burstCenter, 100, 2.0, 1.5, 2.0, 0.5);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double damage = config.q_Skill_Damage * (1 + (config.q_Skill_amp * level));
+        double damage = config.q_Skill_Damage * (1 + (Charlotte.SKILL_AMP.get(1) * level));
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)
                 .withCausingEntity(player)

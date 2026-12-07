@@ -77,7 +77,7 @@ public class F implements SkillBase {
         config.f_damaged.put(player.getUniqueId(), new HashSet<>());
         config.fskill_using.put(player.getUniqueId(), true);
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Harvester.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_damage * (1 + amp);
 
         Random rand = new Random();

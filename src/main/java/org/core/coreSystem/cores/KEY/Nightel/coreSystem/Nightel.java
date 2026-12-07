@@ -15,6 +15,7 @@ public class Nightel {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(66L, 222L, 333L, 666L, 999L, 1111L, 2222L, 3333L, 4666L, 6664L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.2, 0.2);
     public HashMap<UUID, Integer> chainCount = new HashMap<>();
     public HashMap<UUID, String> chainSkill = new HashMap<>();
 
@@ -22,20 +23,17 @@ public class Nightel {
     public HashMap<UUID, Set<Entity>> damaged = new HashMap<>();
     public HashMap<UUID, Boolean> rskill_using = new HashMap<>();
     public double r_Skill_dash = 1.6;
-    public double r_Skill_amp = 0.2;
     public double r_Skill_damage = 2;
     public long r_Skill_Cool = 300;
 
     //Q
     public HashMap<UUID, Set<Entity>> damaged_1 = new HashMap<>();
-    public double q_SKill_amp = 0.2;
     public double q_Skill_damage = 1;
     public long q_Skill_Cool = 300;
 
     //F
     public HashMap<UUID, Set<Entity>> damaged_2 = new HashMap<>();
     public HashMap<UUID, Boolean> fskill_using = new HashMap<>();
-    public double f_Skill_amp = 0.2;
     public double f_Skill_damage = 1;
     public long f_Skill_Cool = 300;
 

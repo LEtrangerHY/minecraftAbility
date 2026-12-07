@@ -17,6 +17,7 @@ public class Swordsman {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(55L, 136L, 262L, 505L, 1045L, 2350L, 3421L, 4501L, 5140L, 6112L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.1, 0.1, 0.1);
 
     //passive
     public HashMap<UUID, Boolean> laidoSlash = new HashMap<>();
@@ -28,7 +29,6 @@ public class Swordsman {
     public HashMap<UUID, HashSet<Entity>> r_damaged_2 = new HashMap<>();
     public long r_Skill_Cool = 550;
     public double r_Skill_damage = 3;
-    public double r_Skill_amp = 0.1;
     public double r_Skill_dash = 1.6;
     public double r_Skill_add_damage = 9;
     public long r_Skill_stun = 2000;
@@ -38,14 +38,12 @@ public class Swordsman {
     public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
     public long q_Skill_Cool = 5500;
     public double q_Skill_damage = 5;
-    public double q_Skill_amp = 0.1;
 
     //F
     public HashMap<UUID, Boolean> f_skillUsing = new HashMap<>();
     public HashMap<UUID, HashSet<Entity>> f_damaged = new HashMap<>();
     public long f_Skill_Cool = 16200;
     public double f_Skill_damage = 5;
-    public double f_Skill_amp = 0.1;
     public double f_Skill_dash = 1.4;
     public long f_Skill_stun = 2000;
 

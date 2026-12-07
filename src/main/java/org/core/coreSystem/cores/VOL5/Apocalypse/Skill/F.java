@@ -238,7 +238,7 @@ public class F implements SkillBase {
 
     private double amp(Player player) {
         long level = player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
-        return 1 + config.f_Skill_amp * level;
+        return 1 + Apocalypse.SKILL_AMP.get(2) * level;
     }
 
     private void loud(World world, Location at, Sound sound, float volume, float pitch) {

@@ -18,6 +18,7 @@ public class Blue {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(44L, 133L, 244L, 433L, 644L, 1334L, 3144L, 4666L, 5441L, 6066L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 2L);
+    public static final List<Double> SKILL_AMP = List.of(0.13, 0.13, 0.13);
 
     //passive
     public HashMap<UUID, Boolean> collision = new HashMap<>();
@@ -27,19 +28,16 @@ public class Blue {
     public HashMap<UUID, List<Block>> Flower = new HashMap<>();
     public HashMap<UUID, Double> rReuseDamage = new HashMap<>();
     public long r_Skill_Cool = 13000;
-    public double r_Skill_amp = 0.13;
 
     //Q
     public HashMap<UUID, Boolean> qSoulAbsorb = new HashMap<>();
     public long q_Skill_Cool = 26000;
-    public double q_Skill_amp = 0.13;
 
     //F
     public HashMap<UUID, Boolean> fskill_using = new HashMap<>();
     public HashMap<UUID, HashSet<Entity>> f_damaged = new HashMap<>();
     public HashMap<UUID, Integer> repeatCount = new HashMap<>();
     public long f_Skill_Cool = 66000;
-    public double f_Skill_amp = 0.13;
     public double f_Skill_damage = 0.6;
 
     public void variableReset(Player player){

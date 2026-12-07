@@ -49,7 +49,7 @@ public class F implements SkillBase {
         HashSet<Entity> hitEntities = new HashSet<>();
         config.damaged_2.put(player.getUniqueId(), hitEntities);
 
-        double amp = config.f_Skill_Amp * player.getPersistentDataContainer()
+        double amp = PLAYER.SKILL_AMP.get(2) * player.getPersistentDataContainer()
                 .getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * (1 + amp);
 

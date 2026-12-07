@@ -104,7 +104,7 @@ public class Q implements SkillBase {
         World world = player.getWorld();
         Location center = fb.getLocation();
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Commander.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_Damage * (1 + amp);
         double heal = config.q_Skill_Heal * (1 + amp);
 

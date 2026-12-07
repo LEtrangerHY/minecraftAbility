@@ -59,7 +59,7 @@ public class Q_shield implements SkillBase {
         config.shieldParryTime.remove(uuid);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double ampMultiplier = 1.0 + (config.q_Skill_amp * level);
+        double ampMultiplier = 1.0 + (Jester.SKILL_AMP.get(1) * level);
         double damage = config.q_Skill_damage * ampMultiplier;
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

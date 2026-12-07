@@ -148,7 +148,7 @@ public class R implements SkillBase {
         UUID uuid = player.getUniqueId();
         World world = player.getWorld();
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Carpenter.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
                 .withCausingEntity(player)
                 .withDirectEntity(player)

@@ -43,7 +43,7 @@ public class R implements SkillBase {
 
         Location particleLoc = targetBlock.getLocation().add(0.5, 1.5, 0.5);
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Burst.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_Damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)

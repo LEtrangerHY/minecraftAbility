@@ -60,7 +60,7 @@ public class F implements SkillBase {
         HashSet<Entity> damagedSet = new HashSet<>();
 
         long level = player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
-        double ampMultiplier = 1 + (config.f_Skill_amp * level);
+        double ampMultiplier = 1 + (Darmes.SKILL_AMP.get(2) * level);
         double damage = config.f_Skill_Damage * ampMultiplier;
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

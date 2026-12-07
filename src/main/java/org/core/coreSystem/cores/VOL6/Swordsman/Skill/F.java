@@ -120,7 +120,7 @@ public class F implements SkillBase {
         HashSet<Entity> damagedSet = new HashSet<>();
         config.f_damaged.put(uuid, damagedSet);
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+        double amp = Swordsman.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
@@ -203,7 +203,7 @@ public class F implements SkillBase {
             World world = player.getWorld();
             UUID uuid = player.getUniqueId();
 
-            double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+            double amp = Swordsman.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
             double damage = (config.f_Skill_damage / 3) * (1 + amp);
 
             DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

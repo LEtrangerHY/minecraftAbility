@@ -60,7 +60,7 @@ public class F implements SkillBase {
         UUID uuid = player.getUniqueId();
         World world = player.getWorld();
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+        double amp = Carpenter.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
         double heal = config.f_Skill_heal * (1 + amp);
 
         config.f_zone.add(uuid);

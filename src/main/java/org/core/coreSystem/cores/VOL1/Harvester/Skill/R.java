@@ -64,7 +64,7 @@ public class R implements SkillBase {
         HashSet<Entity> hitEntities = new HashSet<>();
         config.damaged.put(player.getUniqueId(), hitEntities);
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Harvester.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double rawDamage = config.r_Skill_damage * (1 + amp);
         double finalDamage = (invisibility) ? rawDamage * 2 : rawDamage;
 

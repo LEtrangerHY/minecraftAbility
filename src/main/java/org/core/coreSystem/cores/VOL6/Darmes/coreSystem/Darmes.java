@@ -17,11 +17,11 @@ public class Darmes {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(66L, 202L, 363L, 666L, 1001L, 1111L, 2002L, 3003L, 4004L, 6006L);
     public static final List<Long> HEALTH_BONUS = List.of(3L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.0, 0.2, 0.2);
 
     public HashMap<UUID, Boolean> collision = new HashMap<>();
 
     // R
-    public double r_Skill_amp = 0;
     public long r_Skill_Cool = 6000;
 
     // Q
@@ -29,7 +29,6 @@ public class Darmes {
     public HashMap<UUID, Boolean> q_reuse = new HashMap<>();
     public HashMap<UUID, Double> q_Skill_Jump = new HashMap<>();
     public long q_Skill_Cool = 12000;
-    public double q_Skill_amp = 0.2;
     public double q_Skill_Jump_Int = 0.3;
     public double q_Skill_Damage = 3.0;
 
@@ -37,7 +36,6 @@ public class Darmes {
     public HashMap<UUID, Double> blowParameter = new HashMap<>();
     public double blowParapeterInc = 0.2;
     public long f_Skill_Cool = 1000;
-    public double f_Skill_amp = 0.2;
     public double f_Skill_Heal= 1.0;
     public double f_Skill_Damage = 2.0;
 

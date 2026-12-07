@@ -19,6 +19,7 @@ public class Bamboo {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(67L, 130L, 238L, 445L, 940L, 1183L, 2380L, 3208L, 4306L, 5620L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 1L, 1L);
+    public static final List<Double> SKILL_AMP = List.of(0.12, 0.0, 0.0);
 
     //L
     public long basic_Attack_Cool = 400;
@@ -49,7 +50,6 @@ public class Bamboo {
     public HashMap<UUID, Boolean> reloaded = new HashMap<>();
     public HashMap<UUID, HashSet<Entity>> damaged = new HashMap<>();
     public HashMap<UUID, Boolean> r_damaged = new HashMap<>();
-    public double r_Skill_amp = 0.12;
     public double r_Skill_damage = 4;
     public long r_Skill_Cool = 0;
     public Map<UUID, Boolean> isSpearFlying = new HashMap<>();

@@ -19,6 +19,7 @@ public class Apocalypse {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(66L, 212L, 333L, 666L, 888L, 1221L, 2442L, 3443L, 4664L, 6664L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.2, 0.12);
 
     public static final Material SWORD = Material.WOODEN_SWORD;
     public static final Material BAT = Material.STICK;
@@ -62,7 +63,6 @@ public class Apocalypse {
 
     //R
     public HashMap<UUID, Boolean> r_damaged = new HashMap<>();
-    public double r_Skill_amp = 0.2;
     public double r_Skill_damage = 6;
     public long r_Skill_Cool = 8000;
     public long r_reuse_Delay = 250;
@@ -76,7 +76,6 @@ public class Apocalypse {
 
     //Q
     public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
-    public double q_Skill_amp = 0.2;
     public double q_Skill_damage = 2;
     public double q_Skill_designatedDamage = 6;
     public long q_Skill_Cool = 4000;
@@ -92,7 +91,6 @@ public class Apocalypse {
 
     //F
     public HashMap<UUID, HashSet<Entity>> f_damaged = new HashMap<>();
-    public double f_Skill_amp = 0.12;
     public double f_Skill_damage = 9;
     public double f_Skill_minDamage = 3;
     public double f_Skill_sigma = 20;

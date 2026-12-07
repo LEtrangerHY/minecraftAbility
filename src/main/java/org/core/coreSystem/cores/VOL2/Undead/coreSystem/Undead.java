@@ -18,6 +18,7 @@ public class Undead {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(66L, 144L, 244L, 444L, 844L, 1044L, 2044L, 3666L, 4466L, 6444L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 2L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.2, 0.2);
 
     //passive
     public HashMap<UUID, String> swap_Command = new HashMap<>();
@@ -85,7 +86,6 @@ public class Undead {
     public float gun_Attack_Recoil = 2.0f;
 
     //R
-    public double r_Skill_amp = 0.2;
     public long melee_r_Skill_Cool = 6000;
     public double melee_r_Skill_Rate = 0.66;
     public int melee_r_Skill_Delay = 4;
@@ -101,7 +101,6 @@ public class Undead {
     public float gun_r_Skill_Recoil = 6.0f;
 
     //Q
-    public double q_Skill_amp = 0.2;
     public double q_Skill_Dash = 1.6;
     public int q_Skill_Dash_Ticks = 8;
     public long melee_q_Skill_Cool = 12000;
@@ -124,7 +123,6 @@ public class Undead {
     public long gun_q_Skill_Stun = 1200;
 
     //F
-    public double f_Skill_amp = 0.2;
     public long melee_f_Skill_Cool = 9000;
     public long gun_f_Skill_Cool = 9000;
     public double f_Skill_Cost_Ratio = 0.10;

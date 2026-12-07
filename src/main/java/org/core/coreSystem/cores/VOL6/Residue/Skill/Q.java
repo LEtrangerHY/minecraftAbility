@@ -153,7 +153,7 @@ public class Q implements SkillBase {
 
     private void handleHitEntity(Player player, SpearInfo info, LivingEntity target, Vector velocity) {
         long level = player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
-        double damage = config.q_Skill_Damage * (1 + config.q_Skill_amp * level);
+        double damage = config.q_Skill_Damage * (1 + Residue.SKILL_AMP.get(1) * level);
 
         DamageSource source = DamageSource.builder(DamageType.MOB_PROJECTILE)
                 .withCausingEntity(player)

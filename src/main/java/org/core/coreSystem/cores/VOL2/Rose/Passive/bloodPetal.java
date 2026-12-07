@@ -56,7 +56,7 @@ public class bloodPetal implements Listener {
 
         meta.getPersistentDataContainer().set(keyId, PersistentDataType.STRING, UUID.randomUUID().toString());
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Rose.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double finalAmount = damage * (1 + amp);
         double healAmount = finalAmount * 0.44;
 

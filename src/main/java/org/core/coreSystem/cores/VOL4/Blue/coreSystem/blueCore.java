@@ -74,7 +74,7 @@ public class blueCore extends absCore {
                 world.spawnParticle(Particle.SOUL, player.getLocation().clone().add(0, 1.3, 0), 1, 0.4, 0.4, 0.4, 0);
 
                 long level = player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
-                double heal = 0.6 * (1 + config.q_Skill_amp * level);
+                double heal = 0.6 * (1 + Blue.SKILL_AMP.get(1) * level);
 
                 player.heal(heal);
             }

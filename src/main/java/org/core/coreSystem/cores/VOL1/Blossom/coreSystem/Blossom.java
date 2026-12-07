@@ -18,6 +18,7 @@ public class Blossom {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(77L, 133L, 277L, 511L, 1033L, 2007L, 4377L, 4777L, 5331L, 6077L);
     public static final List<Long> HEALTH_BONUS = List.of(1L, 1L, 3L);
+    public static final List<Double> SKILL_AMP = List.of(0.17, 0.17, 0.17);
 
     //passive
     public HashMap<UUID, Boolean> collision = new HashMap<>();
@@ -26,19 +27,16 @@ public class Blossom {
     //R
     public long r_Skill_Cool = 3700;
     public double r_Skill_damage = 0.43;
-    public double r_Skill_amp = 0.17;
 
     //Q
     public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
     public HashMap<UUID, Integer> repeatCount = new HashMap<>();
     public long q_Skill_Cool = 14000;
     public double q_Skill_damage = 3;
-    public double q_Skill_amp = 0.17;
 
     public HashMap<UUID, Location> treeLoc = new HashMap<>();
     public long f_Skill_Cool = 70000;
     public double f_Skill_damage = 0.7;
-    public double f_Skill_amp = 0.17;
 
     public void variableReset(Player player){
 

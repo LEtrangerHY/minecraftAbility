@@ -178,7 +178,7 @@ public class F implements SkillBase {
             rSkill.seal(block, Material.BLUE_ICE, placed);
         }
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Glacier.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         rSkill.shatter(player, placed, Material.BLUE_ICE, amp);
 
         world.playSound(center, Sound.BLOCK_GLASS_BREAK, 1.0f, 1.1f);

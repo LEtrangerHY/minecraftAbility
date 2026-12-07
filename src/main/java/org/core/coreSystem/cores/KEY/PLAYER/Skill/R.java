@@ -57,7 +57,7 @@ public class R implements SkillBase {
         config.rskill_using.put(player.getUniqueId(), true);
         config.damaged_1.put(player.getUniqueId(), new HashSet<>());
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
+        double amp = PLAYER.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.GENERIC)

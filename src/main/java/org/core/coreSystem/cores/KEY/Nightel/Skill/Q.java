@@ -130,7 +130,7 @@ public class Q implements SkillBase {
         config.damaged_1.put(uuid, damagedSet);
 
         int atk = same ? 6 : 3;
-        double amp = config.q_SKill_amp * player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
+        double amp = Nightel.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

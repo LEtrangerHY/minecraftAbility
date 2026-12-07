@@ -18,6 +18,7 @@ public class Commander {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(77L, 177L, 347L, 527L, 777L, 1114L, 1427L, 2104L, 3371L, 4137L);
     public static final List<Long> HEALTH_BONUS = List.of(1L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.1, 0.2);
 
     //passive
     public HashMap<UUID, Boolean> collision = new HashMap<>();
@@ -26,19 +27,16 @@ public class Commander {
 
     //R
     public HashMap<UUID, HashSet<Entity>> damaged = new HashMap<>();
-    public double r_Skill_amp = 0.2;
     public double r_Skill_Damage = 3;
     public long r_Skill_Cool = 4000;
 
     //Q
-    public double q_Skill_amp = 0.1;
     public double q_Skill_Damage = 2;
     public double q_Skill_Heal = 2;
     public long q_Skill_Cool = 9000;
 
     //F
     public HashMap<UUID, HashSet<FallingBlock>> received = new HashMap<>();
-    public double f_Skill_amp = 0.2;
     public double f_Skill_Damage = 3;
     public long f_Skill_Cool = 7000;
 

@@ -140,7 +140,7 @@ public class F implements SkillBase {
     public void commandReceiver_2(Player player, Location center, Entity entity) {
         World world = player.getWorld();
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Commander.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * (1 + amp);
 
         world.spawnParticle(Particle.EXPLOSION, center, 3, 0.5, 0.5, 0.5, 1.0);

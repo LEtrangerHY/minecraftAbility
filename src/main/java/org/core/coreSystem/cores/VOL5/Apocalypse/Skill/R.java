@@ -238,7 +238,7 @@ public class R implements SkillBase {
         double reach = radius + config.r_Skill_heightBase + config.r_Skill_heightGrow + 2.0;
 
         long level = player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
-        double damage = config.r_Skill_damage * (1 + config.r_Skill_amp * level);
+        double damage = config.r_Skill_damage * (1 + Apocalypse.SKILL_AMP.get(0) * level);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
                 .withCausingEntity(player)

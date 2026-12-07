@@ -68,7 +68,7 @@ public class R implements SkillBase {
     }
 
     private void spawnTornadoEffect(Player player, Location center) {
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer()
+        double amp = Blossom.SKILL_AMP.get(0) * player.getPersistentDataContainer()
                 .getOrDefault(new NamespacedKey(plugin, "R"), org.bukkit.persistence.PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 

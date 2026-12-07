@@ -17,11 +17,11 @@ public class Harvester {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(44L, 108L, 266L, 444L, 666L, 1414L, 2426L, 3444L, 4444L, 6164L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 1L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.0, 0.13);
 
     //R
     public HashMap<UUID, Boolean> rskill_using = new HashMap<>();
     public HashMap<UUID, HashSet<Entity>> damaged = new HashMap<>();
-    public double r_Skill_amp = 0.2;
     public double r_Skill_damage = 6;
     public long r_Skill_Cool = 1300;
 
@@ -35,7 +35,6 @@ public class Harvester {
     public HashMap<UUID, Integer> repeat = new HashMap<>();
     public long f_Skill_Cool = 26000;
     public double f_Skill_dash = 1.5;
-    public double f_Skill_amp = 0.13;
     public double f_Skill_damage = 2;
 
     public void variableReset(Player player) {

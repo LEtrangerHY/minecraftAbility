@@ -70,7 +70,7 @@ public class F implements SkillBase {
         HashSet<Entity> hitEntities = new HashSet<>();
         config.damaged_2.put(player.getUniqueId(), hitEntities);
 
-        double amp = config.f_Skill_Amp * player.getPersistentDataContainer()
+        double amp = Benzene.SKILL_AMP.get(2) * player.getPersistentDataContainer()
                 .getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * (1 + amp);
 
@@ -333,7 +333,7 @@ public class F implements SkillBase {
             default -> Math.toRadians(0);
         };
 
-        double amp = config.f_Skill_Amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Benzene.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * 3 * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

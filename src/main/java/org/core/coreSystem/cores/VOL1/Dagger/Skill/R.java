@@ -47,7 +47,7 @@ public class R implements SkillBase {
 
         if(target != null){
 
-            double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+            double amp = Dagger.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
             double damage = config.r_Skill_damage * (1 + amp);
 
             Stun stun = new Stun(target, config.r_Stun);

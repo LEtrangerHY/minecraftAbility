@@ -159,7 +159,7 @@ public class F implements SkillBase {
 
         int radius = 7;
 
-        double amp = config.f_Skill_amp * owner.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Blossom.SKILL_AMP.get(2) * owner.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)

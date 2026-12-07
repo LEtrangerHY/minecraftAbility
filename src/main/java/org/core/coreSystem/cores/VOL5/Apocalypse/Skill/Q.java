@@ -128,7 +128,7 @@ public class Q implements SkillBase {
         Vector force = slant.clone().multiply(0.75).add(forward.clone().multiply(0.65)).normalize();
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double amp = 1 + config.q_Skill_amp * level;
+        double amp = 1 + Apocalypse.SKILL_AMP.get(1) * level;
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)
                 .withCausingEntity(player)

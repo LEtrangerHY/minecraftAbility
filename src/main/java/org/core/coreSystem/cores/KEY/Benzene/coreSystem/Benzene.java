@@ -15,6 +15,7 @@ public class Benzene {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(111L, 333L, 666L, 1111L, 1661L, 2222L, 2992L, 3993L, 5115L, 6666L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 1L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.0, 0.2);
 
     // passive
     public HashMap<UUID, Integer> crCount = new HashMap<>();
@@ -25,7 +26,6 @@ public class Benzene {
     public HashMap<UUID, Integer> atkCount = new HashMap<>();
     public HashMap<UUID, Boolean> rskill_using = new HashMap<>();
     public double r_Skill_dash = 1.6;
-    public double r_Skill_amp = 0.2;
     public double r_Skill_damage = 2;
     public long r_Skill_Cool = 6000;
 
@@ -39,7 +39,6 @@ public class Benzene {
     public HashMap<UUID, Boolean> blockBreak = new HashMap<>();
     public HashMap<UUID, Boolean> canBlockBreak = new HashMap<>();
     public HashMap<UUID, Boolean> fskill_using = new HashMap<>();
-    public double f_Skill_Amp = 0.2;
     public double f_Skill_Damage = 2;
     public long f_Skill_Cool = 1000;
 

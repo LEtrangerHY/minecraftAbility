@@ -18,6 +18,7 @@ public class Cheshire {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(88L, 188L, 288L, 488L, 988L, 1088L, 2048L, 3888L, 4468L, 6088L);
     public static final List<Long> HEALTH_BONUS = List.of(1L, 0L, 1L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.2, 0.2);
 
     //passive
     public long passive_Cool = 30000;
@@ -29,18 +30,15 @@ public class Cheshire {
     public HashMap<UUID, Integer> smileTasks = new HashMap<>();
 
     //R
-    public double r_Skill_amp = 0.2;
     public double r_Skill_damage = 4;
     public long r_Skill_Cool = 600;
     public HashMap<UUID, Boolean> rSwingLeftToRight = new HashMap<>();
 
     //Q
-    public double q_Skill_amp = 0.2;
     public double q_Skill_damage = 3;
     public long q_Skill_Cool = 8000;
 
     //F
-    public double f_Skill_amp = 0.2;
     public double f_Skill_damage = 0;
     public long f_Skill_Cool = 6000;
     public HashMap<UUID, Boolean> fUltBuffActive = new HashMap<>();

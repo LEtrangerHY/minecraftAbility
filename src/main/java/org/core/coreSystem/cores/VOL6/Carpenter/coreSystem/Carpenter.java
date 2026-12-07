@@ -20,6 +20,7 @@ public class Carpenter {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(77L, 120L, 240L, 480L, 960L, 1212L, 1712L, 2412L, 3612L, 4812L);
     public static final List<Long> HEALTH_BONUS = List.of(1L, 1L, 2L);
+    public static final List<Double> SKILL_AMP = List.of(0.12, 0.12, 0.2);
 
     //passive
     public long basic_Attack_Cool = 750;
@@ -38,7 +39,6 @@ public class Carpenter {
     //R
     public HashMap<UUID, Boolean> r_damaging = new HashMap<>();
     public HashMap<UUID, Boolean> r_using = new HashMap<>();
-    public double r_Skill_amp = 0.12;
     public double r_Skill_damage = 3;
     public long r_Skill_Cool = 8000;
     public double r_Range = 20;
@@ -58,7 +58,6 @@ public class Carpenter {
     //Q
     public HashMap<UUID, Boolean> q_damaging = new HashMap<>();
     public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
-    public double q_Skill_amp = 0.12;
     public double q_Skill_damage = 3;
     public long q_Skill_Cool = 7000;
     public double q_Radius = 4.5;
@@ -75,7 +74,6 @@ public class Carpenter {
     public HashSet<UUID> f_zone = new HashSet<>();
     public HashMap<UUID, BukkitTask> f_totem_task = new HashMap<>();
     public HashMap<UUID, ItemStack> f_stash = new HashMap<>();
-    public double f_Skill_amp = 0.2;
     public double f_Skill_heal = 1;
     public long f_Skill_Cool = 90000;
     public double f_Zone_Radius = 7;

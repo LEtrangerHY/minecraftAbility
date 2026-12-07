@@ -74,7 +74,7 @@ public class Q implements SkillBase {
 
     private double amplify(Player player) {
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        return 1 + config.q_Skill_amp * level;
+        return 1 + Knight.SKILL_AMP.get(1) * level;
     }
 
     private DamageSource source(Player player) {

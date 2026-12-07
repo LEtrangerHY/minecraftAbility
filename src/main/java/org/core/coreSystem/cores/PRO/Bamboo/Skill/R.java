@@ -259,7 +259,7 @@ public class R implements SkillBase {
             updateDisplayTransform(info.display, idealOrigin, velocity);
             info.hitbox.teleport(getTailLocation(idealOrigin, velocity));
 
-            double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+            double amp = Bamboo.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
             double damage = config.r_Skill_damage * (1 + amp);
 
             DamageSource source = DamageSource.builder(DamageType.MOB_PROJECTILE)
@@ -356,7 +356,7 @@ public class R implements SkillBase {
         world.spawnParticle(Particle.LARGE_SMOKE, particleLoc, 10, 0.8, 0.8, 0.8, 0.1);
         world.spawnParticle(Particle.BLOCK, particleLoc, 10, 0.8, 0.8, 0.8, 0.5, Material.BAMBOO.createBlockData());
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Bamboo.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * 1.5 * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)

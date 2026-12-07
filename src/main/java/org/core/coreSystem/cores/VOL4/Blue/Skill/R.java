@@ -203,7 +203,7 @@ public class R implements SkillBase {
 
         World world = player.getWorld();
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Blue.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double damage = config.rReuseDamage.getOrDefault(player.getUniqueId(), 0.0) * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)

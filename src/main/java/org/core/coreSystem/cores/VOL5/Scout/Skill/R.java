@@ -140,7 +140,7 @@ public class R implements SkillBase {
 
         NamespacedKey rKey = new NamespacedKey(plugin, "R");
         long level = player.getPersistentDataContainer().getOrDefault(rKey, PersistentDataType.LONG, 0L);
-        double rAmp = config.r_Skill_amp * level;
+        double rAmp = Scout.SKILL_AMP.get(0) * level;
         double finalDamage = config.r_Skill_damage * (1.0 + rAmp);
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)

@@ -64,7 +64,7 @@ public class R implements SkillBase {
 
     private double amplify(Player player) {
         long level = player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
-        return 1 + config.r_Skill_amp * level;
+        return 1 + Knight.SKILL_AMP.get(0) * level;
     }
 
     private DamageSource source(Player player) {

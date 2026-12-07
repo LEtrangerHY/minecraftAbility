@@ -17,6 +17,7 @@ public class Dagger {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(44L, 108L, 231L, 444L, 666L, 1313L, 2320L, 3113L, 4444L, 6134L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.06, 0.06, 0.06);
 
     //passive
     public long basic_Attack_Cool = 400;
@@ -40,14 +41,12 @@ public class Dagger {
 
     //R
     public HashMap<UUID, Boolean> r_damaged = new HashMap<>();
-    public double r_Skill_amp = 0.06;
     public double r_Skill_damage = 6;
     public long r_Skill_Cool = 4000;
     public long r_Stun = 2000;
 
     //Q
     public HashMap<UUID, HashSet<Entity>> q_damaged = new HashMap<>();
-    public double q_Skill_amp = 0.06;
     public double q_Skill_Damage = 2;
     public long q_Skill_Cool = 8000;
     public long q_Skill_Cool_2 = 20000;
@@ -56,7 +55,6 @@ public class Dagger {
     public double q_Skill_dash_2 = 2.2;
 
     //F
-    public double f_Skill_amp = 0.06;
     public double f_Skill_Damage = 4;
     public double f_Skill_Damage_2 = 6.5;
     public long f_Skill_Cool = 0;

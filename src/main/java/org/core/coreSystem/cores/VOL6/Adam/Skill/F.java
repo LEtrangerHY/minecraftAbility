@@ -89,7 +89,7 @@ public class F implements SkillBase {
 
     private double amplify(Player player) {
         long level = player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
-        return 1 + config.f_Skill_amp * level;
+        return 1 + Adam.SKILL_AMP.get(2) * level;
     }
 
     private DamageSource source(Player player) {

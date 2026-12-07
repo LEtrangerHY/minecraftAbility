@@ -37,7 +37,7 @@ public class F implements SkillBase {
         UUID uuid = player.getUniqueId();
 
         NamespacedKey fKey = new NamespacedKey(plugin, "F");
-        double fAmp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(fKey, PersistentDataType.LONG, 0L);
+        double fAmp = Cheshire.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(fKey, PersistentDataType.LONG, 0L);
 
         if (!cool.isReloading(player, "GRIN WITHOUT A CAT")) {
             cool.setCooldown(player, 40000L, "GRIN WITHOUT A CAT", "boss");

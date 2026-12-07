@@ -16,24 +16,22 @@ public class Burst {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(88L, 188L, 288L, 488L, 988L, 1088L, 2048L, 3888L, 4468L, 6088L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 2L);
+    public static final List<Double> SKILL_AMP = List.of(0.14, 0.14, 0.2);
 
     //passive
     public HashMap<UUID, Boolean> collision = new HashMap<>();
 
     //R
-    public double r_Skill_amp = 0.14;
     public double r_Skill_Damage = 4;
     public long r_Skill_Cool = 600;
 
     //Q
-    public double q_Skill_amp = 0.14;
     public double q_Skill_Jump = 1.6;
     public double q_Skill_dash = 2.6;
     public double q_Skill_Damage = 4;
     public long q_Skill_Cool = 12000;
 
     //F
-    public double f_Skill_amp = 0.2;
     public double f_Skill_Jump = 1.6;
     public double f_Skill_dash = 1.8;
     public double f_Skill_Damage = 4;

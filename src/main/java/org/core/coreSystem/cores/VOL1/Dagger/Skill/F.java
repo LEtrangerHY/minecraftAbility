@@ -449,7 +449,7 @@ public class F implements SkillBase {
     }
 
     public void detect(Player player, LivingEntity target, double power){
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Dagger.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage_2 * (1 + amp) * power;
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

@@ -17,12 +17,12 @@ public class Lavender {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(66L, 144L, 244L, 466L, 944L, 1164L, 2244L, 3364L, 4446L, 6064L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 0L, 0L);
+    public static final List<Double> SKILL_AMP = List.of(0.1, 0.0, 0.0);
 
     //R
     public HashMap<UUID, Boolean> r_Skill_using = new HashMap<>();
     public HashMap<UUID, Integer> bladeBallistic = new HashMap<>();
     public HashMap<UUID, Boolean> bladeShoot = new HashMap<>();
-    public double r_Skill_amp = 0.1;
     public double r_Skill_damage = 1;
     public long r_Skill_Cool = 600;
     public long r_re_Skill_Cool = 6000;

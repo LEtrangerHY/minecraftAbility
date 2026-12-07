@@ -46,7 +46,7 @@ public class R implements SkillBase {
         UUID uuid = player.getUniqueId();
 
         NamespacedKey rKey = new NamespacedKey(plugin, "R");
-        double rAmp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(rKey, PersistentDataType.LONG, 0L);
+        double rAmp = Cheshire.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(rKey, PersistentDataType.LONG, 0L);
         double scaledDamage = config.r_Skill_damage * (1.0 + rAmp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

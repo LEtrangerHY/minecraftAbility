@@ -60,7 +60,7 @@ public class Q implements SkillBase {
         Set<Entity> damagedSet = new HashSet<>();
         config.damaged.put(uuid, damagedSet);
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Rose.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

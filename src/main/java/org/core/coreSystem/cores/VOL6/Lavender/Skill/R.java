@@ -280,7 +280,7 @@ public class R implements SkillBase {
 
         BlockData ironDust = Material.IRON_BARS.createBlockData();
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Lavender.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 
         for (int i = 0; i < maxSegments; i++) {
@@ -330,7 +330,7 @@ public class R implements SkillBase {
         Vector direction = end.toVector().subtract(start.toVector());
         double dist = direction.length();
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Lavender.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         double damage = config.r_Skill_damage * (1 + amp);
 
         BlockData blood = Material.REDSTONE_BLOCK.createBlockData();

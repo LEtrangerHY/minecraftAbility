@@ -163,7 +163,7 @@ public class F implements SkillBase {
         double sinTilt = Math.sin(tiltAngle);
 
         double baseDamage = (slashCount == 6) ? 6 : config.f_Skill_damage;
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+        double amp = Nightel.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
         double damage = baseDamage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

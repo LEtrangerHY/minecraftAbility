@@ -47,7 +47,7 @@ public class R implements SkillBase {
 
             World world = player.getWorld();
 
-            double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+            double amp = Luster.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
             double damage = config.r_Skill_Damage * (1 + amp);
             double splashDamage = damage * 0.4;
 

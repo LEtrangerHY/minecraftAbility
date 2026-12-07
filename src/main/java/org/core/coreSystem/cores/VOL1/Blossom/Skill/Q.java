@@ -52,7 +52,7 @@ public class Q implements SkillBase {
 
         config.q_damaged.putIfAbsent(player.getUniqueId(), new HashSet<>());
 
-        double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+        double amp = Blossom.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
         double damage = config.q_Skill_damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)

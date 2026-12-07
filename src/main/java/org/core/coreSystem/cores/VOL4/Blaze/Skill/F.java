@@ -140,7 +140,7 @@ public class F implements SkillBase {
     }
 
     public void blueFlamePool(Player player, Location pollLoc) {
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Blaze.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = 0.6 * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.MAGIC)

@@ -33,7 +33,7 @@ public class F implements SkillBase {
         world.spawnParticle(Particle.EXPLOSION, playerLoc.add(0, 1, 0), 4, 0.3, 0.3, 0.3, 1);
         world.playSound(playerLoc, Sound.ENTITY_GENERIC_EXPLODE, 2.0f, 1.0f);
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
+        double amp = Burst.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "F"), PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_EXPLOSION)

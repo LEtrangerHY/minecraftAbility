@@ -43,7 +43,7 @@ public class Q_trident implements SkillBase {
         config.isOmnislashing.put(player.getUniqueId(), true);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double ampMultiplier = 1.0 + (config.q_Skill_amp * level);
+        double ampMultiplier = 1.0 + (Jester.SKILL_AMP.get(1) * level);
         double baseDamage = config.q_Skill_damage * ampMultiplier;
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

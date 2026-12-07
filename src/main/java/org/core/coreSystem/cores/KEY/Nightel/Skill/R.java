@@ -73,7 +73,7 @@ public class R implements SkillBase {
         config.damaged.put(uuid, damagedSet);
 
         double baseDamage = diff ? config.r_Skill_damage * 3 : config.r_Skill_damage;
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
+        double amp = Nightel.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(keyR, PersistentDataType.LONG, 0L);
         double finalDamage = baseDamage * (1 + amp);
 
         DamageSource source = DamageSource.builder(DamageType.PLAYER_ATTACK)

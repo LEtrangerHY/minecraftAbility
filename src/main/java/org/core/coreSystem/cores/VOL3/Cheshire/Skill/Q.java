@@ -47,7 +47,7 @@ public class Q implements SkillBase {
         UUID uuid = player.getUniqueId();
 
         NamespacedKey qKey = new NamespacedKey(plugin, "Q");
-        double qAmp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(qKey, PersistentDataType.LONG, 0L);
+        double qAmp = Cheshire.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(qKey, PersistentDataType.LONG, 0L);
         double scaledDamage = config.q_Skill_damage * (1.0 + qAmp);
 
         NamespacedKey levelKey = new NamespacedKey(plugin, "level");

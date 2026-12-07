@@ -159,7 +159,7 @@ public class blazeCore extends absCore {
         AttributeInstance attackSpeed = player.getAttribute(Attribute.ATTACK_SPEED);
 
         if (isBurst) {
-            double amp = config.q_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
+            double amp = Blaze.SKILL_AMP.get(1) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "Q"), PersistentDataType.LONG, 0L);
             damage = 0.13 * (1 + amp);
             if (attackSpeed != null) attackSpeed.setBaseValue(1 / 1.3);
         } else {

@@ -76,7 +76,7 @@ public class F implements SkillBase {
         config.damaged.put(uuid, damagedSet);
         config.f_Skill_dash_f.put(uuid, 0);
 
-        double amp = config.f_Skill_amp * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
+        double amp = Residue.SKILL_AMP.get(2) * player.getPersistentDataContainer().getOrDefault(keyF, PersistentDataType.LONG, 0L);
         double damage = config.f_Skill_Damage * (1 + amp);
         double heal = config.f_Skill_Heal * (1 + amp);
 

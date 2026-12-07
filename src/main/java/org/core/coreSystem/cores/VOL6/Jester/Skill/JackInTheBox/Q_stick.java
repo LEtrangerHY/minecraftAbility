@@ -104,7 +104,7 @@ public class Q_stick implements SkillBase {
         world.playSound(player.getLocation(), Sound.ENTITY_WITCH_THROW, 1.2f, 1.5f);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double ampMultiplier = 1.0 + (config.q_Skill_amp * level);
+        double ampMultiplier = 1.0 + (Jester.SKILL_AMP.get(1) * level);
         double damage = config.q_Skill_damage * ampMultiplier;
 
         // 💡 추가된 피흡 로직: 최대 회복량 설정
@@ -184,7 +184,7 @@ public class Q_stick implements SkillBase {
         world.playSound(player.getLocation(), Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1.2f, 0.8f);
 
         long level = player.getPersistentDataContainer().getOrDefault(keyQ, PersistentDataType.LONG, 0L);
-        double ampMultiplier = 1.0 + (config.q_Skill_amp * level);
+        double ampMultiplier = 1.0 + (Jester.SKILL_AMP.get(1) * level);
         double damage = config.q_Skill_damage * 2 * ampMultiplier;
 
         final double maxHeal = 4.0 * ampMultiplier;

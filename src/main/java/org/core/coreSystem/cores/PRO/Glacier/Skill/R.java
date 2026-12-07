@@ -163,7 +163,7 @@ public class R implements SkillBase {
 
         config.entityCollision.remove(player.getUniqueId());
 
-        double amp = config.r_Skill_amp * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
+        double amp = Glacier.SKILL_AMP.get(0) * player.getPersistentDataContainer().getOrDefault(new NamespacedKey(plugin, "R"), PersistentDataType.LONG, 0L);
         shatter(player, placed, iceType, amp);
 
         world.playSound(center, Sound.BLOCK_GLASS_BREAK, 1.0f, 1.1f);

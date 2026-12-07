@@ -55,7 +55,7 @@ public class Q implements SkillBase {
 
         NamespacedKey qKey = new NamespacedKey(plugin, "Q");
         long level = player.getPersistentDataContainer().getOrDefault(qKey, PersistentDataType.LONG, 0L);
-        double qAmp = config.q_Skill_amp * level;
+        double qAmp = Scout.SKILL_AMP.get(1) * level;
         double healAmount = 1.0 + qAmp;
 
         new BukkitRunnable() {

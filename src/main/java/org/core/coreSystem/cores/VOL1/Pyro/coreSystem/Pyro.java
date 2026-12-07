@@ -17,6 +17,7 @@ public class Pyro {
     public long frozenCool = 10000;
     public static final List<Long> REQUIRE_EXP = List.of(77L, 154L, 277L, 477L, 977L, 1177L, 2277L, 3377L, 4447L, 6007L);
     public static final List<Long> HEALTH_BONUS = List.of(0L, 1L, 1L);
+    public static final List<Double> SKILL_AMP = List.of(0.2, 0.0, 0.0);
 
     //passive
     public LinkedHashMap<UUID, Integer> causalgia = new LinkedHashMap<>();
@@ -25,7 +26,6 @@ public class Pyro {
     public double burnDownStats = 0.7;
 
     //R
-    public double r_Skill_amp = 0.2;
     public double r_Skill_Damage = 4;
     public long r_Skill_Cool = 12000;
     public long r_Skill_stun = 1700;
