@@ -1,4 +1,4 @@
-package org.core.command;
+package org.core.command.gameCommand.levelCommand;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

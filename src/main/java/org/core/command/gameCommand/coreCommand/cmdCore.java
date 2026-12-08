@@ -1,4 +1,4 @@
-package org.core.command;
+package org.core.command.gameCommand.coreCommand;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;

@@ -1,4 +1,4 @@
-package org.core.command;
+package org.core.command.gameCommand.levelCommand;
 
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;

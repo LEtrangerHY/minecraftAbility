@@ -1,4 +1,4 @@
-package org.core.command;
+package org.core.command.serverCommand.dbCommand;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
