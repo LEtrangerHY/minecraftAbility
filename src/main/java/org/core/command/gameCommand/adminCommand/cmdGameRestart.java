@@ -1,4 +1,4 @@
 package org.core.command.gameCommand.adminCommand;
 
-public class cmdGameStart {
+public class cmdGameRestart {
 }
