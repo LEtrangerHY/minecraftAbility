@@ -1,4 +1,4 @@
 package org.core.game.PVP.gameManager;
 
-public class magnetField {
+public class scoreManager {
 }
