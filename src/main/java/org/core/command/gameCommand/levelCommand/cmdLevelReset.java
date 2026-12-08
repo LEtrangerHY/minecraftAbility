@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
-import org.core.level.LevelingManager;
+import org.core.game.level.LevelingManager;
 import org.core.main.Core;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

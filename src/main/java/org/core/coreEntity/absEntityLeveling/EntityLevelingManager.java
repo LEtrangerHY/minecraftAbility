@@ -15,7 +15,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.core.level.LevelingManager;
+import org.core.game.level.LevelingManager;
 import org.core.models.absModelSystem.modelManager;
 
 import java.util.*;

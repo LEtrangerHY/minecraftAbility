@@ -1,4 +1,4 @@
-package org.core.level;
+package org.core.game.level;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;

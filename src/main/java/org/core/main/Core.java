@@ -62,7 +62,7 @@ import org.core.coreSystem.cores.VOL2.Rose.coreSystem.roseCore;
 import org.core.coreSystem.cores.VOL2.Rose.coreSystem.roseInventory;
 import org.core.database.dbConnect;
 import org.core.effect.effectPlugin.moveCancelManager;
-import org.core.level.LevelingManager;
+import org.core.game.level.LevelingManager;
 import org.core.coreEntity.absEntityLeveling.EntityLevelingManager;
 import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.Bamboo;
 import org.core.coreSystem.cores.PRO.Bamboo.coreSystem.bambCore;
