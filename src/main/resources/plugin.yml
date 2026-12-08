@@ -31,6 +31,14 @@ commands:
     description: "데이터베이스 업데이트(저장)"
     usage: "/coredbupdate"
     permission: core.admin.db
+  coregamestart:
+    description: "게임 시작(월드 생성)"
+    usage: "/coregamestart <pvp|pve> [인원 수]"
+    permission: core.admin.game
+  coregamefinish:
+    description: "게임 강제 종료(월드 삭제)"
+    usage: "/coregamefinish"
+    permission: core.admin.game
   gc:
     description: "gc"
     usage: "/gc"
@@ -48,6 +56,7 @@ permissions:
       core.admin.level: true
       core.admin.db: true
       core.admin.gc: true
+      core.admin.game: true
   core.admin.set:
     description: "/core 사용"
     default: op
@@ -62,4 +71,7 @@ permissions:
     default: op
   core.admin.gc:
     description: "/gc 사용"
+    default: op
+  core.admin.game:
+    description: "/coregamestart, /coregamefinish 사용"
     default: op

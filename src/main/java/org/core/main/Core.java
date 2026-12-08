@@ -6,6 +6,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.core.command.gameCommand.adminCommand.cmdExtrGame;
+import org.core.command.gameCommand.adminCommand.cmdGameMode;
 import org.core.command.gameCommand.coreCommand.cmdCheck;
 import org.core.command.gameCommand.coreCommand.cmdClear;
 import org.core.command.gameCommand.coreCommand.cmdCore;
@@ -528,6 +530,18 @@ public final class Core extends JavaPlugin implements Listener {
             cmdDBUpdate cmd = new cmdDBUpdate(this.dbConn);
             getCommand("coredbupdate").setExecutor(cmd);
             getCommand("coredbupdate").setTabCompleter(cmd);
+        }
+
+        if (getCommand("coregamestart") != null) {
+            cmdGameMode cmd = new cmdGameMode(this);
+            getCommand("coregamestart").setExecutor(cmd);
+            getCommand("coregamestart").setTabCompleter(cmd);
+        }
+
+        if (getCommand("coregamefinish") != null) {
+            cmdExtrGame cmd = new cmdExtrGame(this);
+            getCommand("coregamefinish").setExecutor(cmd);
+            getCommand("coregamefinish").setTabCompleter(cmd);
         }
 
         getLogger().info("CORE downloaded!");

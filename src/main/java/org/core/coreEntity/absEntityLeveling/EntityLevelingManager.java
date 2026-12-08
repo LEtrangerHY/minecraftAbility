@@ -252,7 +252,7 @@ public class EntityLevelingManager implements Listener {
 
         int level = data.get(levelKey, PersistentDataType.INTEGER);
         int baseExp = event.getDroppedExp();
-        event.setDroppedExp((int) (baseExp * (1 + (Math.pow(level, 1.5f) * (1.0 / 3.0)))));
+        event.setDroppedExp((int) (baseExp * (1 + (Math.pow(level, 1.2f) * (1.0 / 3.0)))));
     }
 
     private void startNameTagUpdater() {

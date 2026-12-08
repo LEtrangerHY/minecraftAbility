@@ -52,6 +52,7 @@ import org.core.coreSystem.cores.VOL6.Luster.coreSystem.Luster;
 import org.core.coreSystem.cores.VOL6.Residue.coreSystem.Residue;
 import org.core.coreSystem.cores.VOL6.Swordsman.coreSystem.Swordsman;
 import org.core.effect.damageSystem.ForceDamage;
+import org.core.game.PVP.gameRule.pvpLevel.pvpLevelingManager;
 import org.core.main.coreConfig;
 import org.core.playerSettings.persistentPlayerHashMap;
 
@@ -231,7 +232,9 @@ public class LevelingManager implements Listener {
 
         if(event.getAmount() > 0){
             Player player = event.getPlayer();
-            List<Long> requireExp = REQUIRE_EXP.get(config.getPlayerCore(player));
+            String core = config.getPlayerCore(player);
+            List<Long> requireExp = pvpLevelingManager.requireExp(core);
+            if (requireExp == null) requireExp = REQUIRE_EXP.get(core);
             if (requireExp == null) return;
 
             addExp(player, event.getAmount(), requireExp);
