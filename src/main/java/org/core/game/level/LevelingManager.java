@@ -52,6 +52,7 @@ import org.core.coreSystem.cores.VOL6.Luster.coreSystem.Luster;
 import org.core.coreSystem.cores.VOL6.Residue.coreSystem.Residue;
 import org.core.coreSystem.cores.VOL6.Swordsman.coreSystem.Swordsman;
 import org.core.effect.damageSystem.ForceDamage;
+import org.core.game.PVP.gameManager.gameFlow.matchManager;
 import org.core.game.PVP.gameRule.pvpLevel.pvpLevelingManager;
 import org.core.main.coreConfig;
 import org.core.playerSettings.persistentPlayerHashMap;
@@ -232,13 +233,26 @@ public class LevelingManager implements Listener {
 
         if(event.getAmount() > 0){
             Player player = event.getPlayer();
-            String core = config.getPlayerCore(player);
-            List<Long> requireExp = pvpLevelingManager.requireExp(core);
-            if (requireExp == null) requireExp = REQUIRE_EXP.get(core);
-            if (requireExp == null) return;
+            if (matchManager.holdExp(player, event.getAmount())) return;
 
-            addExp(player, event.getAmount(), requireExp);
+            addCoreExp(player, event.getAmount());
         }
+    }
+
+    public void addCoreExp(Player player, long exp) {
+        String core = config.getPlayerCore(player);
+        List<Long> requireExp = pvpLevelingManager.requireExp(core);
+        if (requireExp == null) requireExp = REQUIRE_EXP.get(core);
+        if (requireExp == null || exp <= 0) return;
+
+        addExp(player, exp, requireExp);
+    }
+
+    public void resetLevel(Player player) {
+        player.getPersistentDataContainer().set(new NamespacedKey(plugin, "level"), PersistentDataType.LONG, 0L);
+        player.getPersistentDataContainer().set(new NamespacedKey(plugin, "exp"), PersistentDataType.LONG, 0L);
+        resetSkills(player);
+        applyLevelHealth(player, true);
     }
 
     private void addExp(Player player, long exp, List<Long> requireExp) {

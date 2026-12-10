@@ -8,6 +8,14 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.core.command.gameCommand.adminCommand.cmdExtrGame;
 import org.core.command.gameCommand.adminCommand.cmdGameMode;
+import org.core.command.gameCommand.adminCommand.cmdGamePause;
+import org.core.command.gameCommand.adminCommand.cmdGameRestart;
+import org.core.game.PVP.gameManager.gameFlow.magnetField;
+import org.core.game.PVP.gameManager.gameFlow.matchManager;
+import org.core.game.PVP.gameManager.gameFlow.phaseLoader;
+import org.core.game.PVP.gameManager.killSystem;
+import org.core.game.PVP.gameManager.scoreManager;
+import org.core.game.PVP.gameRule.alliesSystem;
 import org.core.command.gameCommand.coreCommand.cmdCheck;
 import org.core.command.gameCommand.coreCommand.cmdClear;
 import org.core.command.gameCommand.coreCommand.cmdCore;
@@ -484,6 +492,20 @@ public final class Core extends JavaPlugin implements Listener {
 
         getServer().getPluginManager().registerEvents(new moveCancelManager(), this);
 
+        phaseLoader pvpPhase = new phaseLoader(this, this.config, this.level);
+        magnetField pvpField = new magnetField();
+        alliesSystem pvpAllies = new alliesSystem();
+        scoreManager pvpScore = new scoreManager(this, pvpPhase, pvpAllies);
+        killSystem pvpKill = new killSystem(this, this.config, pvpPhase, pvpField, pvpScore, pvpAllies);
+        pvpPhase.link(pvpKill, pvpField);
+        pvpField.link(pvpKill);
+        matchManager.init(this, this.level, pvpPhase, pvpField, pvpKill, pvpScore, pvpAllies);
+        Bukkit.getPluginManager().registerEvents(pvpPhase, this);
+        Bukkit.getPluginManager().registerEvents(pvpField, this);
+        Bukkit.getPluginManager().registerEvents(pvpAllies, this);
+        Bukkit.getPluginManager().registerEvents(pvpScore, this);
+        Bukkit.getPluginManager().registerEvents(pvpKill, this);
+
         if (getCommand("core") != null) {
             cmdCore cmd = new cmdCore(this.config, this.level);
             getCommand("core").setExecutor(cmd);
@@ -542,6 +564,18 @@ public final class Core extends JavaPlugin implements Listener {
             cmdExtrGame cmd = new cmdExtrGame(this);
             getCommand("coregamefinish").setExecutor(cmd);
             getCommand("coregamefinish").setTabCompleter(cmd);
+        }
+
+        if (getCommand("coregamepause") != null) {
+            cmdGamePause cmd = new cmdGamePause();
+            getCommand("coregamepause").setExecutor(cmd);
+            getCommand("coregamepause").setTabCompleter(cmd);
+        }
+
+        if (getCommand("coregamerestart") != null) {
+            cmdGameRestart cmd = new cmdGameRestart();
+            getCommand("coregamerestart").setExecutor(cmd);
+            getCommand("coregamerestart").setTabCompleter(cmd);
         }
 
         getLogger().info("CORE downloaded!");

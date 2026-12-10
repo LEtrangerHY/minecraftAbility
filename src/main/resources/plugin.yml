@@ -33,11 +33,19 @@ commands:
     permission: core.admin.db
   coregamestart:
     description: "게임 시작(월드 생성)"
-    usage: "/coregamestart <pvp|pve> [인원 수]"
+    usage: "/coregamestart <pvp|pve> [인원 수] [test]"
     permission: core.admin.game
   coregamefinish:
     description: "게임 강제 종료(월드 삭제)"
     usage: "/coregamefinish"
+    permission: core.admin.game
+  coregamepause:
+    description: "게임 진행 일시정지"
+    usage: "/coregamepause"
+    permission: core.admin.game
+  coregamerestart:
+    description: "게임 진행 재개"
+    usage: "/coregamerestart"
     permission: core.admin.game
   gc:
     description: "gc"
@@ -73,5 +81,5 @@ permissions:
     description: "/gc 사용"
     default: op
   core.admin.game:
-    description: "/coregamestart, /coregamefinish 사용"
+    description: "/coregamestart, /coregamefinish, /coregamepause, /coregamerestart 사용"
     default: op
